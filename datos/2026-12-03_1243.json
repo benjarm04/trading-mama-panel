@@ -35,6 +35,13 @@
    "real": ""
   }
  ],
+ "critico_faltante": {
+  "calendario": [],
+  "ballenas": [
+   "Flujos de ETF de BTC del último día hábil: NO VERIFICADO (CoinGlass salió vacío y ni CoinDesk ni Bloomberg dan cifras)."
+  ],
+  "noticias": []
+ },
  "horarios": [
   {
    "hora": "Hoy, resto del día",

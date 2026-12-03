@@ -20,6 +20,11 @@ Todos los archivos van en `datos/`, en UTF-8. Las horas están en hora de Chile 
       "fuentes": ["CoinDesk 04:28", "BBC 11:55"]
     }
   ],
+  "critico_faltante": {
+    "calendario": [],
+    "ballenas": ["Flujos de ETF de BTC del último día hábil: NO VERIFICADO"],
+    "noticias": []
+  },
   "eventos_rojos": [
     {
       "fecha": "2026-12-04",
@@ -62,7 +67,8 @@ Todos los archivos van en `datos/`, en UTF-8. Las horas están en hora de Chile 
 
 Campos:
 
-- `titulo`: titular del día, 40 caracteres como máximo. Se muestra en la pizarra. `resumen`: 1–2 oraciones.
+- `titulo`: titular del día, 40 caracteres como máximo, sin etiquetas de riesgo. Se muestra en la lista de briefings anteriores. `resumen`: 1–2 oraciones.
+- `critico_faltante`: listas por puesto (`calendario`, `ballenas`, `noticias`) con los datos **críticos** que faltan. Solo cuentan: el dato real de una noticia roja ya publicada (calendario), los flujos de ETF de BTC del último día hábil (ballenas) y que fallen dos o más canales RSS de `scripts/noticias.py` (noticias). Si una lista tiene algo, el letrero de ese puesto muestra "revisar" y punto amarillo. Los demás datos sin verificar se ven solo dentro de la hoja de cada agente.
 - `alarma_noticias`: noticias mundiales de **alto impacto** que el agente de noticias marcó y que están **confirmadas por dos fuentes**. `hora` es la hora de la noticia (ISO con desfase). Si no hay, va `[]`. Si una noticia tiene menos de 3 horas, la luz de alarma del panel se pone roja.
 - `eventos_rojos`: **todas** las noticias rojas (alto impacto) de EE.UU. de la semana según `scripts/calendario.py`, incluidas las que ya pasaron. `inicio` es obligatorio (ISO con desfase); `fecha` y `hora` son la misma hora escrita para personas. `real` va vacío si aún no sale o no se verificó.
 - `horarios[].inicio` es opcional. Si está, el panel lo usa para mostrar el próximo horario a vigilar.
@@ -71,6 +77,14 @@ Campos:
 - `agentes.*.detalle`: el trabajo **completo** del agente en markdown, con fuentes y horas. No se resume.
 - `agentes.*.fuentes`: lista corta de fuentes con su hora.
 - Ya no se usa `semaforo`.
+
+### Pizarra
+
+Muestra solo la próxima noticia de `eventos_rojos` con su cuenta regresiva y, debajo, el titular más reciente de `alarma_noticias`. Si no hay ninguna de las dos cosas: "Sin alertas por ahora".
+
+### Punto de estado de cada letrero
+
+Azul: trabajando. Rojo: falló. Amarillo con "revisar": hay algo en `critico_faltante` de ese puesto. Verde: en cualquier otro caso (aunque el estado sea `parcial`).
 
 ### Luz de alarma (se calcula en el navegador, con la hora de Chile)
 

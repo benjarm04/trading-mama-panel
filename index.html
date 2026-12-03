@@ -64,8 +64,13 @@ header h1 span{color:var(--amarillo)}
 @media (prefers-color-scheme: dark){.oficina{background:linear-gradient(180deg,#1b2540 0%,#232b40 70%);box-shadow:0 0 0 1px var(--line)}}
 @media (max-width:600px){.oficina{margin:8px -12px 0;border-radius:12px}}
 .oficina svg{display:block;width:100%;height:auto;max-height:calc(100svh - 110px);margin:0 auto;touch-action:manipulation}
-@media (max-width:620px){.oficina{overflow-x:auto;-webkit-overflow-scrolling:touch}.oficina svg{width:620px;max-width:none;max-height:none}.ayuda .movil{display:inline}}
+@media (max-width:620px){.oficina{overflow-x:auto;-webkit-overflow-scrolling:touch}.oficina svg{width:560px;max-width:none;max-height:none}.ayuda .movil{display:inline}}
 .ayuda .movil{display:none}
+.solo-movil{display:none}
+@media (max-width:620px){.solo-ancho{display:none}.solo-movil{display:inline}}
+.critico{background:#fdf2f8;border:1px solid #f9a8d4;color:#831843;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.critico ul{margin:4px 0 0;padding-left:18px}
+@media (prefers-color-scheme: dark){.critico{background:#3a1029;border-color:#9d174d;color:#fbcfe8}}
 .puesto,.pizarra,.alarma,.puesto-l{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .puesto:focus,.pizarra:focus,.alarma:focus{outline:none}
 .puesto:focus-visible .cuerpo-g,.pizarra:focus-visible,.alarma:focus-visible{filter:drop-shadow(0 0 3px #2563eb)}
@@ -254,13 +259,13 @@ const NOTA_TEC = "Señales automáticas de corto plazo: informan condiciones del
 
 /* ---------- Agentes (todas mujeres, estilos distintos) ---------- */
 const AGENTES = [
-  { k:"calendario", nombre:"Calendario", emoji:"📅", pos:[4,6.5],  piel:"#f2c9a0", pelo:"#6b3f1d", peinado:"largo",    ropa:"#fb923c", ropaOsc:"#c2410c", estilo:"blusa",   acento:"#fff7ed", silla:"#fdba74", labios:"#e11d48" },
-  { k:"tecnico",    nombre:"Técnica",    emoji:"📈", pos:[10.5,6.5], piel:"#c98e62", pelo:"#14141c", peinado:"mono",     ropa:"#14b8a6", ropaOsc:"#0f766e", estilo:"blazer",  acento:"#f0fdfa", silla:"#5eead4", labios:"#be185d", lentes:true },
-  { k:"ballenas",   nombre:"Ballenas",   emoji:"🐋", pos:[17,6.5], piel:"#8d5a3b", pelo:"#22150e", peinado:"afro",     ropa:"#3b82f6", ropaOsc:"#1d4ed8", estilo:"sweater", acento:"#bfdbfe", silla:"#93c5fd", labios:"#9f1239", aros:true },
-  { k:"noticias",   nombre:"Noticias",   emoji:"🌍", pos:[4,13],   piel:"#f6d5bd", pelo:"#c2410c", peinado:"bob",      ropa:"#8b5cf6", ropaOsc:"#6d28d9", estilo:"cuello",  acento:"#ede9fe", silla:"#c4b5fd", labios:"#db2777" },
-  { k:"jefe",       nombre:"Jefa de análisis", emoji:"🧠", pos:[10.5,19.5], piel:"#e0ac80", pelo:"#d6d3d1", peinado:"ondulado", ropa:"#1e3a8a", ropaOsc:"#172554", estilo:"blazer", acento:"#fde68a", silla:"#334155", labios:"#be123c", collar:true, jefe:true }
+  { k:"calendario", nombre:"Calendario", emoji:"📅", pos:[4,6],   piel:"#f2c9a0", pelo:"#6b3f1d", peinado:"largo",    ropa:"#fb923c", ropaOsc:"#c2410c", estilo:"blusa",   acento:"#fff7ed", silla:"#fdba74", labios:"#e11d48" },
+  { k:"tecnico",    nombre:"Técnica",    emoji:"📈", pos:[11,6],  piel:"#c98e62", pelo:"#14141c", peinado:"mono",     ropa:"#14b8a6", ropaOsc:"#0f766e", estilo:"blazer",  acento:"#f0fdfa", silla:"#5eead4", labios:"#be185d", lentes:true },
+  { k:"ballenas",   nombre:"Ballenas",   emoji:"🐋", pos:[18,6],  piel:"#8d5a3b", pelo:"#22150e", peinado:"afro",     ropa:"#3b82f6", ropaOsc:"#1d4ed8", estilo:"sweater", acento:"#bfdbfe", silla:"#93c5fd", labios:"#9f1239", aros:true },
+  { k:"noticias",   nombre:"Noticias",   emoji:"🌍", pos:[4,15],  piel:"#f6d5bd", pelo:"#c2410c", peinado:"bob",      ropa:"#8b5cf6", ropaOsc:"#6d28d9", estilo:"cuello",  acento:"#ede9fe", silla:"#c4b5fd", labios:"#db2777" },
+  { k:"jefe",       nombre:"Jefa de análisis", emoji:"🧠", pos:[11,15], piel:"#e0ac80", pelo:"#d6d3d1", peinado:"ondulado", ropa:"#1e3a8a", ropaOsc:"#172554", estilo:"blazer", acento:"#fde68a", silla:"#334155", labios:"#be123c", collar:true, jefe:true }
 ];
-const VACIO = { k:"proximo", pos:[10.5,13] };
+const VACIO = { k:"proximo", pos:[18,15] };
 const COLOR_ESTADO = { listo:"#10b981", parcial:"#f59e0b", "falló":"#ef4444", trabajando:"#3b82f6" };
 const TXT_ESTADO = { listo:"Listo", parcial:"Datos sin verificar", "falló":"Falló", trabajando:"Trabajando…" };
 
@@ -385,7 +390,7 @@ function cieloSVG(t) {
 }
 
 /* ---------- Isometría ---------- */
-const S = 16, C = S * Math.cos(Math.PI / 6), H = S / 2, NX = 21, NY = 23, WH = 9;
+const S = 16, C = S * Math.cos(Math.PI / 6), H = S / 2, NX = 22, NY = 19, WH = 9;
 const P = (x, y, z = 0) => [(x - y) * C, (x + y) * H - z * S];
 const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 const poly = (a, f, extra = "") => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
@@ -423,11 +428,11 @@ function escena(t) {
   s += `<polygon id="luzVentana" points="${pts([P(0,2.5),P(0,10.5),P(4.5,9),P(4.5,1)])}" fill="${F.piso}" opacity="${F.pisoOp}"/>`;
   // Charcos de luz de las lámparas del techo
   const noche = F === FASES.noche;
-  for (const [x, y] of [[7,8.5],[14,8.5],[7,15],[14,15],[10.5,21]])
-    s += poly([P(x-3.6,y-3.6),P(x+3.6,y-3.6),P(x+3.6,y+3.6),P(x-3.6,y+3.6)], "url(#luzPiso)", `opacity="${noche ? 1 : .7}"`);
+  for (const [x, y] of [[4,7.5],[11,7.5],[18,7.5],[4,16.5],[11,16.5],[18,16.5]])
+    s += poly([P(x-3.2,y-3.2),P(x+3.2,y-3.2),P(x+3.2,y+3.2),P(x-3.2,y+3.2)], "url(#luzPiso)", `opacity="${noche ? 1 : .7}"`);
   // Alfombra de la Jefa
-  s += poly([P(7.1,16.6),P(13.9,16.6),P(13.9,22.4),P(7.1,22.4)], "#cfdcf0");
-  s += poly([P(7.5,17),P(13.5,17),P(13.5,22),P(7.5,22)], "#dfe8f6");
+  s += poly([P(7.6,12.4),P(14.4,12.4),P(14.4,18.2),P(7.6,18.2)], "#cfdcf0");
+  s += poly([P(8,12.8),P(14,12.8),P(14,17.8),P(8,17.8)], "#dfe8f6");
   // Paredes claras
   s += poly([P(0,0,0),P(0,NY,0),P(0,NY,WH),P(0,0,WH)], "url(#gParedI)");
   s += poly([P(0,0,0),P(NX,0,0),P(NX,0,WH),P(0,0,WH)], "url(#gParedD)");
@@ -450,34 +455,38 @@ function escena(t) {
     <rect x="-9" y="75" width="146" height="6" fill="#f4efe6" stroke="#d6cdbf" stroke-width=".8"/>
   </g>`;
   // Reloj de pared
-  s += `<g transform="${muroIzq(16.5, 8)}">
+  s += `<g transform="${muroIzq(18, 8)}">
     <rect x="0" y="0" width="48" height="22" rx="4" fill="#1f2937" stroke="#94a3b8" stroke-width="2"/>
     <text id="relojMuro" x="24" y="15.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#34d399">--:--</text>
     <text x="24" y="31" text-anchor="middle" font-family="system-ui" font-size="6" font-weight="700" fill="#8a8170">HORA CHILE</text>
   </g>`;
   // Póster BTC y cuadro
-  s += `<g transform="${muroIzq(19.5, 6)}"><rect width="34" height="34" rx="3" fill="#f7931a"/><text x="17" y="25" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="system-ui">₿</text></g>`;
-  // Lámpara de pared
-  for (const y of [13, 22.3]) s += `<g transform="${muroIzq(y, 6.6)}"><rect x="0" y="0" width="10" height="6" rx="2" fill="#fde68a"/><rect x="2" y="6" width="6" height="6" fill="#d6cdbf"/><ellipse cx="5" cy="-3" rx="10" ry="6" fill="#fffbe6" opacity=".7" filter="url(#blur3)"/></g>`;
+  s += `<g transform="${muroIzq(14.6, 6.4)}"><rect width="34" height="34" rx="3" fill="#f7931a"/><text x="17" y="25" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="system-ui">₿</text></g>`;
   return s;
 }
 
-function pizarra(b) {
-  const tit = cortar(tituloDia(b) || "Sin briefing todavía", 26).slice(0, 2);
-  const prox = proximoHorario(b);
-  const proxTxt = prox ? cortar(`${prox.hora} · ${prox.evento}`, 38).slice(0, 2) : ["Sin horarios"];
-  const roja = eventosRojos(briefingUltimo).find(e => e.t > Date.now());
-  const y0 = 23 + tit.length * 11;
-  return `<g class="pizarra" role="button" tabindex="0" aria-label="Pizarra del día" data-k="pizarra" transform="${muroDer(2, 8.75)}">
-    <rect x="-4" y="-4" width="152" height="88" rx="3" fill="#c3c9d2"/>
-    <rect x="0" y="0" width="144" height="80" fill="#fefefe"/>
-    <text x="7" y="10" font-size="7" font-weight="800" fill="#2563eb" letter-spacing=".5" font-family="system-ui">PIZARRA DEL DÍA</text>
-    ${tit.map((l, i) => `<text x="7" y="${22 + i * 11}" font-size="10" font-weight="800" fill="#1f2937" font-family="system-ui">${esc(l)}</text>`).join("")}
-    <rect x="7" y="${y0 - 5}" width="130" height=".8" fill="#cbd5e1"/>
-    <text x="7" y="${y0 + 3}" font-size="6.5" font-weight="800" fill="#b45309" font-family="system-ui">⏰ PRÓXIMO</text>
-    ${proxTxt.map((l, i) => `<text x="7" y="${y0 + 11.5 + i * 8}" font-size="6.5" fill="#334155" font-family="system-ui">${esc(l)}</text>`).join("")}
-    <text x="7" y="75.5" font-size="6.5" font-weight="700" fill="#dc2626" font-family="system-ui">${roja ? `🔴 Noticia roja EE.UU. en <tspan data-cuenta="${roja.t}"></tspan>` : "🔴 Sin noticias rojas pendientes"}</text>
-    <rect x="100" y="80" width="34" height="3" fill="#94a3b8"/><rect x="104" y="79" width="7" height="2" fill="#2563eb"/><rect x="114" y="79" width="7" height="2" fill="#dc2626"/>
+function proximaRoja(b) { const ahora = Date.now(); return agrupar(eventosRojos(b)).find(g => g.t > ahora) || null; }
+function ultimaAlerta(b) {
+  const ns = noticiasAlarma(b);
+  return ns.filter(n => !isNaN(n.t)).sort((p, q) => q.t - p.t)[0] || ns[0] || null;
+}
+function pizarra() {
+  const b = briefingUltimo, sig = proximaRoja(b), al = ultimaAlerta(b);
+  const T = (x, y, fs, peso, col, txt, extra = "") => `<text x="${x}" y="${y}" font-size="${fs}" font-weight="${peso}" fill="${col}" font-family="system-ui" ${extra}>${txt}</text>`;
+  let c = "";
+  if (sig) c += T(7, 10, 6.5, 800, "#dc2626", "🔴 PRÓXIMA NOTICIA ROJA EE.UU.") + T(7, 20, 8.5, 800, "#1f2937", esc(recorta(nombresEv(sig), 27)))
+    + T(7, 29, 6.5, 500, "#475569", `${esc(diaHora(sig.t))} · hora Chile`) + T(7, 42, 11, 800, "#dc2626", `en <tspan data-cuenta="${sig.t}"></tspan>`);
+  if (al) {
+    const y0 = sig ? 47 : 0;
+    if (sig) c += `<rect x="7" y="${y0}" width="130" height=".8" fill="#cbd5e1"/>`;
+    c += T(7, y0 + 9, 6.5, 800, "#b45309", `🚨 ÚLTIMA ALERTA${isNaN(al.t) ? "" : " · " + esc(diaHora(al.t))}`)
+      + cortar(al.titular, 40).slice(0, sig ? 2 : 5).map((l, i) => T(7, y0 + 17 + i * 7.5, 7, 700, "#1f2937", esc(l))).join("");
+  }
+  if (!sig && !al) c = T(72, 40, 11, 800, "#64748b", "Sin alertas por ahora", 'text-anchor="middle"');
+  return `<g class="pizarra" role="button" tabindex="0" aria-label="Pizarra: próxima noticia roja y última alerta" data-k="pizarra" transform="${muroDer(2, 8.75)}">
+    <rect x="-4" y="-4" width="152" height="80" rx="3" fill="#c3c9d2"/>
+    <rect x="0" y="0" width="144" height="72" fill="#fefefe"/>${c}
+    <rect x="100" y="72" width="34" height="3" fill="#94a3b8"/><rect x="104" y="71" width="7" height="2" fill="#2563eb"/><rect x="114" y="71" width="7" height="2" fill="#dc2626"/>
   </g>`;
 }
 
@@ -598,7 +607,7 @@ function planta(x, y, grande) {
   return s + `<g shape-rendering="crispEdges" transform="translate(${X} ${Y}) scale(${e})"><rect x="-9" y="-22" width="18" height="20" fill="#15803d"/><rect x="-13" y="-14" width="8" height="10" fill="#16a34a"/><rect x="5" y="-18" width="8" height="12" fill="#22c55e"/><rect x="-4" y="-29" width="8" height="8" fill="#22c55e"/><rect x="-1" y="-35" width="5" height="7" fill="#4ade80"/></g>`;
 }
 function estante() {
-  const x0 = 17.4, x1 = 20.6, y0 = 0, y1 = .9;
+  const x0 = 18.4, x1 = 21.6, y0 = 0, y1 = .9;
   let s = caja(x0, x1, y0, y1, 0, 4.2, "#e7cfa8", "#cdae84", "#b8976d");
   const colores = ["#ef4444","#3b82f6","#f59e0b","#10b981","#8b5cf6","#ec4899","#0ea5e9","#f97316"];
   for (const z of [1.1, 2.4, 3.6]) {
@@ -609,36 +618,48 @@ function estante() {
 }
 
 /* ---------- Letreros ---------- */
+// Letrero compacto justo sobre la cabeza. Si trae l2 (solo la Técnica), en pantallas anchas muestra 2 líneas
+// y en celular solo la primera.
 function letrero(o) {
-  // o: {k, X, Y, l1, der, derCol, l2, l2col, color, punto, pulso, punteado, burbuja}
-  const fs1 = 10.5, fs2 = 8.5;
-  const w = Math.round(Math.max(96, anchoTxt(o.l1, fs1) + (o.der ? anchoTxt(o.der, fs1) + 10 : 0) + (o.burbuja ? 52 : 0) + (o.punto ? 26 : 16), anchoTxt(o.l2, fs2) + 16));
-  const x = o.X + 5 - w / 2, y = o.Y - 106;
-  let s = `<g class="puesto-l" ${o.k ? `data-k="${o.k}"` : 'style="cursor:default"'}>
-    <rect x="${x}" y="${y}" width="${w}" height="29" rx="6" fill="#ffffff" stroke="${o.color}" stroke-width="1.6" ${o.punteado ? 'stroke-dasharray="4 3"' : ""} opacity=".97"/>
-    <rect x="${x}" y="${y}" width="4" height="29" rx="2" fill="${o.color}" ${o.punteado ? 'opacity="0"' : ""}/>
-    <text x="${x + 9}" y="${y + 12.5}" font-size="${fs1}" font-weight="800" fill="#1f2937" font-family="system-ui">${esc(o.l1)}</text>
-    ${o.der ? `<text x="${x + w - (o.punto ? 20 : 8)}" y="${y + 12.5}" text-anchor="end" font-size="${fs1}" font-weight="800" fill="${o.derCol || "#1f2937"}" font-family="system-ui" style="font-variant-numeric:tabular-nums">${esc(o.der)}</text>` : ""}
-    ${o.punto ? `<circle cx="${x + w - 10}" cy="${y + 8.5}" r="4.2" fill="${o.punto}" class="${o.pulso ? "pulso" : ""}"/>` : ""}
-    <text x="${x + 9}" y="${y + 24}" font-size="${fs2}" fill="${o.l2col || "#4b5563"}" font-weight="${o.l2col ? 700 : 400}" font-family="system-ui">${esc(o.l2)}</text>
-    <path d="M${o.X + 1} ${y + 29} l4 5 l4 -5Z" fill="${o.punteado ? "#9ca3af" : o.color}"/>`;
-  if (o.burbuja) {
-    const bx = x + w - 66, by = y + 2.5;
-    s += `<rect x="${bx}" y="${by}" width="44" height="13" rx="6.5" fill="#f9a8d4"/>
-      <text x="${bx + 22}" y="${by + 9.6}" text-anchor="middle" font-size="8" font-weight="800" fill="#831843" font-family="system-ui">revisar</text>`;
-  }
-  return s + `</g>`;
+  const fs = 10;
+  const base = anchoTxt(o.txt, fs) + (o.der ? anchoTxt(o.der, fs) + 8 : 0) + (o.revisar ? 50 : 0) + (o.punto ? 22 : 14);
+  const caja = conL2 => {
+    const w = Math.round(Math.max(base, conL2 ? anchoTxt(o.l2, 8) + 16 : 0)), h = conL2 ? 28 : 17;
+    const x = o.u - w / 2, y = o.top - h;
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffffff" stroke="${o.color}" stroke-width="1.5" ${o.punteado ? 'stroke-dasharray="4 3"' : ""} opacity=".97"/>`;
+    s += `<text x="${x + 7}" y="${y + 12}" font-size="${fs}" font-weight="800" fill="${o.punteado ? "#6b7280" : "#1f2937"}" font-family="system-ui">${esc(o.txt)}</text>`;
+    let xr = x + w - (o.punto ? 18 : 7);
+    if (o.punto) s += `<circle cx="${x + w - 9}" cy="${y + 8.5}" r="4" fill="${o.punto}" class="${o.pulso ? "pulso" : ""}"/>`;
+    if (o.revisar) { s += `<rect x="${xr - 44}" y="${y + 2.5}" width="44" height="12" rx="6" fill="#f9a8d4"/><text x="${xr - 22}" y="${y + 11.3}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#831843" font-family="system-ui">revisar</text>`; xr -= 48; }
+    if (o.der) s += `<text x="${xr}" y="${y + 12}" text-anchor="end" font-size="${fs}" font-weight="800" fill="${o.derCol || "#1f2937"}" font-family="system-ui" style="font-variant-numeric:tabular-nums">${esc(o.der)}</text>`;
+    if (conL2) s += `<text x="${x + 7}" y="${y + 23.5}" font-size="8" font-weight="${o.l2col ? 700 : 500}" fill="${o.l2col || "#4b5563"}" font-family="system-ui">${esc(o.l2)}</text>`;
+    return s + `<path d="M${o.u - 4} ${y + h} l4 4.5 l4 -4.5Z" fill="${o.punteado ? "#9ca3af" : o.color}"/>`;
+  };
+  const at = o.k ? `data-k="${o.k}"` : 'style="cursor:default"';
+  if (!o.l2) return `<g class="puesto-l" ${at}>${caja(false)}</g>`;
+  return `<g class="puesto-l" ${at}><g class="solo-ancho">${caja(true)}</g><g class="solo-movil">${caja(false)}</g></g>`;
 }
+const ALTO_PELO = { mono:80, afro:79 };
 function letreroAgente(a, info) {
-  const [X, Y0] = P(a.pos[0], a.pos[1], 0), Y = a.jefe ? Y0 - 4 : Y0;
+  const [X, Y0] = P(a.pos[0], a.pos[1], 0), v = a.jefe ? Y0 - 4 : Y0;
+  const u = X + 5, top = v - (ALTO_PELO[a.peinado] || 73) - 4, txt = `${a.emoji} ${a.nombre}`;
   if (a.k === "tecnico") {
+    if (!tec.ok) return letrero({ k:a.k, u, top, txt, color:a.ropa, punto: tec.cargando ? "#9ca3af" : "#ef4444", l2: tec.cargando ? "conectando con Binance…" : "sin conexión con Binance", l2col: tec.cargando ? "#6b7280" : "#dc2626" });
     const ult = tec.senales[0];
-    if (!tec.ok) return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, l2: tec.cargando ? "conectando con Binance…" : "sin conexión con Binance", l2col: tec.cargando ? "#6b7280" : "#dc2626", color:a.ropa, punto: tec.cargando ? "#9ca3af" : "#ef4444" });
-    return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, der: nf0.format(tec.precio), derCol:"#0f766e", l2: ult ? recorta(`${fmtHora.format(ult.t)} ${ult.icono} ${ult.corto}`, 30) : "sin señales recientes", color:a.ropa, punto:"#10b981", pulso:true });
+    return letrero({ k:a.k, u, top, txt, der: nf0.format(tec.precio), derCol:"#0f766e", color:a.ropa, punto:"#10b981", pulso:true,
+      l2: ult ? recorta(`${fmtHora.format(ult.t)} ${ult.icono} ${ult.corto}`, 30) : "sin señales recientes" });
   }
+  const ev = estadoVisual(a.k, info);
+  return letrero({ k:a.k, u, top, txt, color:a.ropa, punto:ev.color, pulso:ev.pulso, revisar:ev.revisar });
+}
+// "revisar" y punto amarillo SOLO si falta un dato crítico (campo critico_faltante del briefing)
+function criticos(k) { const c = briefing?.critico_faltante?.[k]; return Array.isArray(c) ? c.filter(Boolean) : []; }
+function estadoVisual(k, info) {
   const est = normEstado(info.estado);
-  const l2 = est === "trabajando" ? "trabajando ahora…" : `último trabajo ${hace(info.actualizado)}`;
-  return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, l2, color:a.ropa, punto:COLOR_ESTADO[est], pulso: est === "trabajando", burbuja: est === "parcial" });
+  if (est === "trabajando") return { color:COLOR_ESTADO.trabajando, pulso:true, txt:"Trabajando…" };
+  if (est === "falló") return { color:COLOR_ESTADO["falló"], txt:"Falló" };
+  if (criticos(k).length) return { color:"#f59e0b", revisar:true, txt:"Falta un dato crítico" };
+  return { color:"#10b981", txt:"Listo" };
 }
 
 function infoPuesto(k) {
@@ -649,14 +670,14 @@ function infoPuesto(k) {
 
 function dibujarOficina() {
   const ahora = Date.now();
-  let s = `<svg id="svgOficina" viewBox="-336 -170 642 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oficina isométrica con las agentes de análisis">`;
-  s += escena(ahora) + pizarra(briefing) + alarmaSVG() + estante();
+  let s = `<svg id="svgOficina" viewBox="-280 -172 598 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oficina isométrica con las agentes de análisis">`;
+  s += escena(ahora) + pizarra() + alarmaSVG() + estante();
   // Objetos ordenados por profundidad (x + y)
   const objs = [
-    { d: 30,   f: () => planta(17, 13, true) },
-    { d: 22.8, f: () => planta(1.3, 21.5) },
-    { d: 41.4, f: () => planta(19.8, 21.6) },
-    { d: 3.2,  f: () => planta(1.5, 1.7) },
+    { d: 3.2,  f: () => planta(1.4, 1.8) },
+    { d: 19.2, f: () => planta(1.4, 17.8) },
+    { d: 38.6, f: () => planta(21, 17.6) },
+    { d: 31.5, f: () => planta(21, 10.5, true) },
     { d: VACIO.pos[0] + VACIO.pos[1], f: puestoVacio },
     ...AGENTES.map(a => ({ d: a.pos[0] + a.pos[1], f: () => puesto(a, infoPuesto(a.k)) }))
   ].sort((p, q) => p.d - q.d);
@@ -664,14 +685,14 @@ function dibujarOficina() {
   // Letreros al final, encima de todo
   for (const a of [...AGENTES].sort((p, q) => (p.pos[0] + p.pos[1]) - (q.pos[0] + q.pos[1]))) s += letreroAgente(a, infoPuesto(a.k));
   const [VX, VY] = P(VACIO.pos[0], VACIO.pos[1], 0);
-  s += letrero({ X:VX, Y:VY + 14, l1:"🪑 Próximamente", l2:"puesto para un 6.º agente", color:"#9ca3af", punteado:true });
-  s += `<rect class="tinte" x="-336" y="-170" width="642" height="528" fill="#ef4444"/></svg>`;
+  s += letrero({ u:VX + 5, top:VY - 55, txt:"🪑 Próximamente", color:"#9ca3af", punteado:true });
+  s += `<rect class="tinte" x="-280" y="-172" width="598" height="512" fill="#ef4444"/></svg>`;
   $("oficina").innerHTML = s;
   $("oficina").querySelectorAll("[data-k]").forEach(el => {
     el.addEventListener("click", ev => { ev.stopPropagation(); abrir(el.dataset.k); });
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el.dataset.k); } });
   });
-  const of = $("oficina"); if (!of.dataset.centrado && of.scrollWidth > of.clientWidth) { of.scrollLeft = (of.scrollWidth - of.clientWidth) * .55; of.dataset.centrado = "1"; }
+  const of = $("oficina"); if (!of.dataset.centrado && of.scrollWidth > of.clientWidth) { of.scrollLeft = (of.scrollWidth - of.clientWidth) * .5; of.dataset.centrado = "1"; }
   tic();
 }
 function actualizarCielo() {
@@ -682,8 +703,6 @@ function actualizarCielo() {
 }
 
 /* ---------- Datos del briefing ---------- */
-function tituloDia(b) { return b?.titulo || ""; }
-function resumenDia(b) { return b?.resumen || ""; }
 function eventosRojos(b) {
   return (b?.eventos_rojos || []).map(e => {
     let t = Date.parse(e.inicio || "");
@@ -968,12 +987,17 @@ function tablaHorarios(b) {
   return `<table><thead><tr><th>Hora Chile</th><th>Evento</th></tr></thead><tbody>${hs.map(h =>
     `<tr class="${h === prox ? "proximo" : ""}"><td class="h">${esc(h.hora)}${h === prox ? " ⏰" : ""}</td><td>${esc(h.evento)}${h.nota ? `<span class="n">${esc(h.nota)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
 }
-function titularHTML(b) {
-  return `<div class="titular"><b>${esc(tituloDia(b) || "Sin titular")}</b><p>${esc(resumenDia(b))}</p></div>`;
+function pizarraHTML() {
+  const b = briefingUltimo, sig = proximaRoja(b), al = ultimaAlerta(b);
+  if (!sig && !al) return `<div class="titular"><b>Sin alertas por ahora</b></div>`;
+  let h = "";
+  if (sig) h += `<div class="titular"><b>🔴 Próxima noticia roja de EE.UU.: ${esc(nombresEv(sig))}</b><p>${esc(diaHora(sig.t))} (hora Chile) · en <span class="cuenta" data-cuenta="${sig.t}"></span></p></div>`;
+  if (al) h += `<div class="noticia" style="margin-top:10px"><b>🚨 ${esc(al.titular)}</b><small>🕒 ${isNaN(al.t) ? esc(al.hora || "hora no indicada") : esc(diaHora(al.t))} · 📚 ${esc((al.fuentes || []).join(", ") || "sin fuentes")}</small></div>`;
+  return h;
 }
 function dibujarSecciones() {
   const b = briefing;
-  $("titular").innerHTML = b ? titularHTML(b) : `<p class="vacio">Sin datos todavía.</p>`;
+  $("titular").innerHTML = pizarraHTML();
   $("horarios").innerHTML = b ? tablaHorarios(b) : "";
   $("contradicciones").innerHTML = lista(b?.contradicciones, "Las agentes coinciden.");
   $("noVerificados").innerHTML = lista(b?.no_verificados, "Todo quedó verificado.");
@@ -1003,9 +1027,7 @@ function pintarHoja(k, mantenerScroll) {
   const cuerpo = $("hojaCuerpo"), sc = cuerpo.scrollTop;
   if (k === "pizarra") {
     $("hojaTitulo").textContent = "📋 Pizarra del día";
-    const st = estadoAlarma();
-    cuerpo.innerHTML = briefing ? titularHTML(briefing) + `<h3 class="sub3">⏰ Horarios a vigilar</h3><div class="scroll-x">${tablaHorarios(briefing)}</div>
-      <h3 class="sub3">🔴 Próxima noticia roja de EE.UU.</h3><p>${st.siguiente ? `${esc(diaHora(st.siguiente.t))} · ${esc(nombresEv(st.siguiente))} (en <span class="cuenta" data-cuenta="${st.siguiente.t}" data-largo="1"></span>)` : "No quedan noticias rojas esta semana."}</p>` : `<p class="vacio">Sin datos.</p>`;
+    cuerpo.innerHTML = pizarraHTML() + (briefing ? `<h3 class="sub3">⏰ Horarios a vigilar</h3><div class="scroll-x">${tablaHorarios(briefing)}</div>` : "");
   } else if (k === "alarma") {
     $("hojaTitulo").textContent = "🚨 Luz de alarma";
     cuerpo.innerHTML = alarmaDetalleHTML(estadoAlarma());
@@ -1015,12 +1037,14 @@ function pintarHoja(k, mantenerScroll) {
     const rb = $("reintentar"); if (rb) rb.addEventListener("click", () => { tec.cargando = true; pintarHoja("tecnico", true); cargarTecnico(); });
     if (tec.ok) { const g1 = $("g1m"), g5 = $("g5m"); if (g1) grafico(g1, "1m", 60); if (g5) grafico(g5, "5m", 60); }
   } else {
-    const a = AGENTES.find(x => x.k === k), ag = briefing?.agentes?.[k] || {}, info = infoPuesto(k), est = normEstado(info.estado);
-    $("hojaTitulo").innerHTML = `${a.emoji} ${esc(a.nombre)} <span class="chip"><i style="background:${COLOR_ESTADO[est]}"></i>${esc(TXT_ESTADO[est])}</span>`;
+    const a = AGENTES.find(x => x.k === k), ag = briefing?.agentes?.[k] || {}, info = infoPuesto(k), est = normEstado(info.estado), ev = estadoVisual(k, info), crit = criticos(k);
+    $("hojaTitulo").innerHTML = `${a.emoji} ${esc(a.nombre)} <span class="chip"><i style="background:${ev.color}"></i>${esc(ev.txt)}</span>`;
     cuerpo.innerHTML = `
       ${est === "trabajando" ? `<p class="resumen">⌨️ Trabajando en un nuevo briefing. Abajo está su último trabajo terminado.</p>` : ""}
+      ${crit.length ? `<div class="critico"><b>⚠️ Falta un dato crítico</b><ul>${crit.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+      ${(ag.estado || "") === "parcial" ? `<p class="meta">ℹ️ Este trabajo tiene datos sin verificar; están marcados dentro del detalle.</p>` : ""}
       ${ag.resumen ? `<div class="resumen"><b>Resumen:</b> ${esc(ag.resumen)}</div>` : ""}
-      <div class="meta">🕒 ${ag.hora ? `Trabajo de las ${esc(ag.hora)} (hora Chile) · ` : ""}${esc(hace(info.actualizado))}
+      <div class="meta">🕒 ${ag.hora ? `Trabajo de las ${esc(ag.hora)} (hora Chile) · ` : ""}último trabajo ${esc(hace(info.actualizado))}
         ${(ag.fuentes || []).length ? `<br>📚 Fuentes:<ul>${ag.fuentes.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}</div>
       <hr class="sep">
       <div class="md">${ag.detalle ? md(ag.detalle) : `<p class="vacio">Sin detalle para este briefing.</p>`}</div>`;
