@@ -1,26 +1,26 @@
 {
-  "actualizado": "2026-12-03T17:49:00-03:00",
-  "briefing": "2026-12-03_1243",
+  "actualizado": "2026-12-03T17:53:00-03:00",
+  "briefing": "2026-12-03_1753",
   "puestos": {
     "calendario": {
-      "estado": "trabajando",
-      "actualizado": "2026-12-03T17:49:00-03:00"
+      "estado": "parcial",
+      "actualizado": "2026-12-03T17:51:00-03:00"
     },
     "tecnico": {
-      "estado": "trabajando",
-      "actualizado": "2026-12-03T17:49:00-03:00"
+      "estado": "parcial",
+      "actualizado": "2026-12-03T17:50:00-03:00"
     },
     "ballenas": {
-      "estado": "trabajando",
-      "actualizado": "2026-12-03T17:49:00-03:00"
+      "estado": "parcial",
+      "actualizado": "2026-12-03T17:52:00-03:00"
     },
     "noticias": {
-      "estado": "trabajando",
-      "actualizado": "2026-12-03T17:49:00-03:00"
+      "estado": "parcial",
+      "actualizado": "2026-12-03T17:51:00-03:00"
     },
     "jefe": {
-      "estado": "trabajando",
-      "actualizado": "2026-12-03T17:49:00-03:00"
+      "estado": "parcial",
+      "actualizado": "2026-12-03T17:53:00-03:00"
     }
   }
 }

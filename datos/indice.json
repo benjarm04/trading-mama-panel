@@ -1,6 +1,13 @@
 {
-  "actualizado": "2026-12-03T12:43:00-03:00",
+  "actualizado": "2026-12-03T17:53:00-03:00",
   "briefings": [
+    {
+      "id": "2026-12-03_1753",
+      "fecha": "2026-12-03",
+      "hora": "17:53",
+      "titulo": "BTC en mínimos por el miedo cuántico",
+      "alertas": 1
+    },
     {
       "id": "2026-12-03_1243",
       "fecha": "2026-12-03",
