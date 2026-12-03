@@ -6,16 +6,31 @@ Todos los archivos van en `datos/`, en UTF-8. Las horas están en hora de Chile 
 
 ```json
 {
-  "version": 1,
+  "version": 2,
   "id": "2026-12-03_1243",
   "fecha": "2026-12-03",
   "hora": "12:43",
   "generado": "2026-12-03T12:43:00-03:00",
-  "semaforo": {
-    "color": "rojo",
-    "titulo": "Alto riesgo: pánico cuántico",
-    "motivo": "Frase de por qué (1–2 oraciones)."
-  },
+  "titulo": "Pánico cuántico y Fed subiendo",
+  "resumen": "Frase de qué está pasando (1–2 oraciones).",
+  "alarma_noticias": [
+    {
+      "titular": "EE.UU. advierte sobre fallas de cifrado; BTC cae 10%",
+      "hora": "2026-12-03T11:55:00-03:00",
+      "fuentes": ["CoinDesk 04:28", "BBC 11:55"]
+    }
+  ],
+  "eventos_rojos": [
+    {
+      "fecha": "2026-12-04",
+      "hora": "10:30",
+      "inicio": "2026-12-04T10:30:00-03:00",
+      "evento": "Empleos nuevos (NFP)",
+      "previo": "165K",
+      "forecast": "92K",
+      "real": ""
+    }
+  ],
   "horarios": [
     {
       "hora": "Vie 04-12 10:30",
@@ -47,12 +62,23 @@ Todos los archivos van en `datos/`, en UTF-8. Las horas están en hora de Chile 
 
 Campos:
 
-- `semaforo.color`: `verde`, `amarillo` o `rojo`. `titulo` tiene 40 caracteres como máximo y se muestra en la pizarra.
+- `titulo`: titular del día, 40 caracteres como máximo. Se muestra en la pizarra. `resumen`: 1–2 oraciones.
+- `alarma_noticias`: noticias mundiales de **alto impacto** que el agente de noticias marcó y que están **confirmadas por dos fuentes**. `hora` es la hora de la noticia (ISO con desfase). Si no hay, va `[]`. Si una noticia tiene menos de 3 horas, la luz de alarma del panel se pone roja.
+- `eventos_rojos`: **todas** las noticias rojas (alto impacto) de EE.UU. de la semana según `scripts/calendario.py`, incluidas las que ya pasaron. `inicio` es obligatorio (ISO con desfase); `fecha` y `hora` son la misma hora escrita para personas. `real` va vacío si aún no sale o no se verificó.
 - `horarios[].inicio` es opcional. Si está, el panel lo usa para mostrar el próximo horario a vigilar.
 - `agentes.*.estado`: `listo` (todo verificado), `parcial` (hay datos sin verificar) o `falló`.
 - `agentes.*.resumen`: de 1 a 3 frases cortas, sin jerga.
 - `agentes.*.detalle`: el trabajo **completo** del agente en markdown, con fuentes y horas. No se resume.
 - `agentes.*.fuentes`: lista corta de fuentes con su hora.
+- Ya no se usa `semaforo`.
+
+### Luz de alarma (se calcula en el navegador, con la hora de Chile)
+
+- **Apagada**: no hay eventos importantes.
+- **Ámbar**: hay un evento de `eventos_rojos` en menos de 60 minutos. Muestra cuenta regresiva en vivo.
+- **Roja parpadeando**: desde el `inicio` de un evento rojo hasta 30 minutos después, o si hay una noticia en `alarma_noticias` con `hora` en las últimas 3 horas.
+
+La alarma siempre usa el briefing más reciente, aunque se esté mirando uno anterior.
 
 ## 2. Índice: `datos/indice.json`
 
@@ -62,10 +88,12 @@ Va del más nuevo al más antiguo y guarda como máximo 60 briefings.
 {
   "actualizado": "2026-12-03T12:43:00-03:00",
   "briefings": [
-    { "id": "2026-12-03_1243", "fecha": "2026-12-03", "hora": "12:43", "semaforo": "rojo", "titulo": "Alto riesgo: pánico cuántico" }
+    { "id": "2026-12-03_1243", "fecha": "2026-12-03", "hora": "12:43", "titulo": "Pánico cuántico y Fed subiendo", "alertas": 1 }
   ]
 }
 ```
+
+`alertas` es la cantidad de noticias en `alarma_noticias`.
 
 ## 3. Estado en vivo: `datos/estado.json`
 
@@ -85,3 +113,7 @@ Va del más nuevo al más antiguo y guarda como máximo 60 briefings.
 
 - `puestos.*.estado` puede ser `trabajando`, `listo`, `parcial` o `falló`.
 - Mientras corre un briefing, `briefing` sigue apuntando al último briefing terminado.
+
+## 4. Técnica en vivo (sin archivos)
+
+El puesto de la Técnica no depende del briefing para su letrero: el navegador descarga cada 60 segundos las velas de BTCUSDT de `https://data-api.binance.vision/api/v3/klines` (1m, 5m, 15m y 1h) y calcula EMA 9/21, RSI 14, volumen promedio y máximos/mínimos. Las señales son: cruce de EMA 9/21 en 1m y 5m, RSI de 5m bajo 30 o sobre 70, ruptura del máximo o mínimo de los últimos 15 minutos y volumen sobre 2 veces el promedio (1m, 5m y 15m). Si Binance no responde, el panel muestra "sin conexión con Binance" y no muestra datos viejos. El análisis del agente `analista-tecnico` sigue apareciendo al abrir su puesto, bajo "Análisis del último briefing".

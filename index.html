@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <title>Oficina de Análisis BTC</title>
-<meta name="description" content="Oficina virtual con el trabajo de los agentes de análisis BTC: semáforo del día, horarios, contradicciones y escenarios.">
+<meta name="description" content="Oficina virtual con el trabajo de las agentes de análisis BTC: luz de alarma de noticias, técnica en vivo, horarios, contradicciones y escenarios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -13,38 +15,62 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <style>
 :root{
-  --bg:#0b0f1a; --bg2:#121829; --card:#161d31; --card2:#1c2540; --line:#2a3555;
-  --tx:#e8ecf6; --tx2:#a7b0c8; --tx3:#7a84a0;
-  --verde:#34d399; --amarillo:#fbbf24; --rojo:#f87171; --azul:#60a5fa; --rosa:#f472b6;
+  --bg:#f6f4ef; --bg2:#efebe3; --card:#ffffff; --card2:#f4f0e8; --line:#e2dbcf;
+  --tx:#1d2433; --tx2:#4a5468; --tx3:#7a8296;
+  --verde:#059669; --amarillo:#d97706; --rojo:#dc2626; --azul:#2563eb; --rosa:#db2777;
+  --sombra:0 1px 2px rgba(40,30,10,.06),0 4px 14px rgba(40,30,10,.06);
   --pix:"Press Start 2P", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b0f1a; --bg2:#121829; --card:#161d31; --card2:#1c2540; --line:#2a3555;
+    --tx:#e8ecf6; --tx2:#a7b0c8; --tx3:#7a84a0;
+    --verde:#34d399; --amarillo:#fbbf24; --rojo:#f87171; --azul:#60a5fa; --rosa:#f472b6;
+    --sombra:none;
+  }
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 body{padding-bottom:env(safe-area-inset-bottom)}
 a{color:var(--azul)}
 .envoltura{max-width:760px;margin:0 auto;padding:0 16px}
+.envoltura.ancha{max-width:1000px}
 
 /* Cabecera */
 header{padding:14px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 header h1{font-family:var(--pix);font-size:11px;line-height:1.6;margin:0;letter-spacing:.5px}
 header h1 span{color:var(--amarillo)}
 .sub{color:var(--tx2);font-size:12.5px;margin:0}
-.reloj{font-family:var(--pix);font-size:10px;color:var(--tx2);white-space:nowrap;text-align:right}
+.reloj{font-family:var(--pix);font-size:10px;color:var(--tx2);white-space:nowrap;text-align:right;line-height:1.7}
+.reloj small{font-size:8px}
 .aviso{margin:8px 0 0;padding:8px 12px;border-radius:10px;font-size:13px;display:none;align-items:center;gap:8px;justify-content:space-between}
 .aviso.on{display:flex}
-.aviso.vivo{background:#13284a;border:1px solid #23497f;color:#cfe2ff}
-.aviso.viejo{background:#2b2236;border:1px solid #4b3a63;color:#ead9ff}
+.aviso.vivo{background:#dbeafe;border:1px solid #93c5fd;color:#1e3a8a}
+.aviso.viejo{background:#f3e8ff;border:1px solid #d8b4fe;color:#581c87}
+.aviso.alarma-ambar{background:#fef3c7;border:1px solid #fbbf24;color:#78350f;cursor:pointer}
+.aviso.alarma-roja{background:#fee2e2;border:1px solid #f87171;color:#7f1d1d;cursor:pointer;animation:avisoRojo 1s steps(2) infinite}
+@keyframes avisoRojo{50%{background:#fecaca}}
+@media (prefers-color-scheme: dark){
+  .aviso.vivo{background:#13284a;border-color:#23497f;color:#cfe2ff}
+  .aviso.viejo{background:#2b2236;border-color:#4b3a63;color:#ead9ff}
+  .aviso.alarma-ambar{background:#3a2a08;border-color:#a16207;color:#fde68a}
+  .aviso.alarma-roja{background:#3f1010;border-color:#b91c1c;color:#fecaca}
+  @keyframes avisoRojo{50%{background:#5a1414}}
+}
 .aviso button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:4px 10px;font-size:12.5px;cursor:pointer}
 
 /* Oficina */
-.oficina{position:relative;margin:6px -16px 0;}
-.oficina svg{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);margin:0 auto;touch-action:manipulation}
-.puesto{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.puesto:focus{outline:none}
-.puesto:focus-visible .marco{stroke:#fff;stroke-width:2}
+.oficina{position:relative;margin:8px 0 0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#e8f1fb 0%,#f6f1e7 70%);box-shadow:var(--sombra)}
+@media (prefers-color-scheme: dark){.oficina{background:linear-gradient(180deg,#1b2540 0%,#232b40 70%);box-shadow:0 0 0 1px var(--line)}}
+@media (max-width:600px){.oficina{margin:8px -12px 0;border-radius:12px}}
+.oficina svg{display:block;width:100%;height:auto;max-height:calc(100svh - 110px);margin:0 auto;touch-action:manipulation}
+@media (max-width:620px){.oficina{overflow-x:auto;-webkit-overflow-scrolling:touch}.oficina svg{width:620px;max-width:none;max-height:none}.ayuda .movil{display:inline}}
+.ayuda .movil{display:none}
+.puesto,.pizarra,.alarma,.puesto-l{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.puesto:focus,.pizarra:focus,.alarma:focus{outline:none}
+.puesto:focus-visible .cuerpo-g,.pizarra:focus-visible,.alarma:focus-visible{filter:drop-shadow(0 0 3px #2563eb)}
 .puesto:active .cuerpo-g{transform:translateY(1px)}
-.pizarra{cursor:pointer}
-.ayuda{text-align:center;color:var(--tx3);font-size:12px;margin:2px 0 0}
+.ayuda{text-align:center;color:var(--tx3);font-size:12px;margin:6px 0 0}
 
 /* Animaciones */
 .persona{animation:respira 3.2s ease-in-out infinite}
@@ -54,33 +80,64 @@ header h1 span{color:var(--amarillo)}
 .trabajando .mano{animation:tecla .22s steps(2) infinite}
 .trabajando .mano.d{animation-delay:.11s}
 @keyframes tecla{50%{transform:translateY(-2.5px)}}
-.trabajando .pantalla{animation:parpadeo .45s steps(2) infinite}
-@keyframes parpadeo{50%{opacity:.35}}
+.trabajando .pantalla{animation:parpadeo .9s steps(2) infinite}
+@keyframes parpadeo{50%{opacity:.75}}
 .trabajando .lineas{animation:scroll 1.2s steps(4) infinite}
 @keyframes scroll{to{transform:translateY(-6px)}}
 .pulso{animation:pulso 1s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.25}}
 .burbuja{animation:flota 2.4s ease-in-out infinite}
 @keyframes flota{50%{transform:translateY(-2px)}}
-.lampara-on{filter:url(#brillo)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.estrella{animation:titila 3s ease-in-out infinite}
+@keyframes titila{50%{opacity:.25}}
+.nube{animation:nube 80s linear infinite}
+@keyframes nube{from{transform:translateX(-50px)}to{transform:translateX(150px)}}
+
+/* Luz de alarma */
+.alarma .al-domo{fill:#cbd2dc;transition:fill .2s}
+.alarma .al-brillo{fill:#fff;opacity:.55}
+.alarma .al-halo{opacity:0}
+.alarma .al-txt{fill:#64748b}
+.alarma.ambar{color:#f59e0b}
+.alarma.ambar .al-domo{fill:#f59e0b}
+.alarma.ambar .al-halo{opacity:.85}
+.alarma.ambar .al-txt{fill:#fbbf24}
+.alarma.roja{color:#ef4444}
+.alarma.roja .al-domo{fill:#ef4444;animation:destello .8s steps(2) infinite}
+.alarma.roja .al-halo{animation:halo .8s steps(2) infinite}
+.alarma.roja .al-txt{fill:#f87171;animation:destello .8s steps(2) infinite}
+@keyframes destello{50%{fill:#7f1d1d}}
+@keyframes halo{0%{opacity:1}50%{opacity:0}}
+.tinte{opacity:0;pointer-events:none}
+svg.alarma-roja .tinte{animation:tinte .8s steps(2) infinite}
+@keyframes tinte{0%{opacity:.10}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.alarma.roja .al-halo{opacity:.9}}
 
 /* Tarjetas */
-section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0;box-shadow:var(--sombra)}
 section.card h2{font-family:var(--pix);font-size:10px;letter-spacing:.5px;margin:0 0 10px;color:var(--tx2);line-height:1.7}
-.semaforo-card{display:flex;gap:14px;align-items:center}
-.luz{flex:0 0 auto;width:54px;height:54px;border-radius:50%;box-shadow:0 0 22px currentColor;background:currentColor}
-.luz.verde{color:var(--verde)}.luz.amarillo{color:var(--amarillo)}.luz.rojo{color:var(--rojo)}
-.semaforo-card b{display:block;font-size:16px}
-.semaforo-card p{margin:2px 0 0;color:var(--tx2);font-size:14px}
+h3.sub3{margin:16px 0 8px;font-size:15px}
+.estado-alarma{display:flex;gap:14px;align-items:center;cursor:pointer}
+.foco{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:#cbd2dc;border:3px solid #9aa3b2}
+.foco.ambar{background:#f59e0b;border-color:#b45309;box-shadow:0 0 22px #f59e0b}
+.foco.roja{background:#ef4444;border-color:#991b1b;box-shadow:0 0 26px #ef4444;animation:focoRojo .8s steps(2) infinite}
+@keyframes focoRojo{50%{background:#7f1d1d;box-shadow:none}}
+.estado-alarma b{display:block;font-size:16px}
+.estado-alarma p{margin:2px 0 0;color:var(--tx2);font-size:14px}
+.cuenta{font-variant-numeric:tabular-nums;font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--tx3);font-weight:600;font-size:12px}
 td.h{white-space:nowrap;font-weight:600}
 td .n{color:var(--tx3);font-size:12.5px;display:block}
-tr.proximo td{background:rgba(251,191,36,.08)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.proximo td{background:rgba(217,119,6,.09)}
+tr.encurso td{background:rgba(220,38,38,.09)}
+tr.pasado td{color:var(--tx3)}
 ul.lista{margin:0;padding-left:18px}
 ul.lista li{margin:0 0 8px}
+.titular b{display:block;font-size:16px}
+.titular p{margin:2px 0 0;color:var(--tx2);font-size:14px}
 .esc{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--bg2)}
 .esc h3{margin:0 0 4px;font-size:16px}
 .esc .ref{color:var(--tx2);font-size:13px;margin:0 0 10px}
@@ -99,19 +156,44 @@ ul.lista li{margin:0 0 8px}
 .hist .t{color:var(--tx2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist .actual{margin-left:auto;font-size:11px;color:var(--amarillo);white-space:nowrap}
 .vacio{color:var(--tx3);font-size:14px}
+.noticia{padding:8px 10px;border-left:3px solid var(--rojo);background:var(--bg2);border-radius:0 8px 8px 0;margin:0 0 8px;font-size:14px}
+.noticia small{display:block;color:var(--tx2);font-size:12.5px;margin-top:2px}
 footer{color:var(--tx3);font-size:12px;text-align:center;padding:10px 0 30px}
 
+/* Técnica en vivo */
+.nota-fija{background:#fff7ed;border:1px solid #fdba74;color:#7c2d12;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 12px}
+@media (prefers-color-scheme: dark){.nota-fija{background:#2a1c0e;border-color:#9a3412;color:#fed7aa}}
+.precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}
+.precio b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.precio .m{color:var(--tx2);font-size:12.5px;width:100%}
+.sinconexion{background:#fee2e2;border:1px solid #fca5a5;color:#7f1d1d;border-radius:12px;padding:14px;font-weight:700;text-align:center}
+@media (prefers-color-scheme: dark){.sinconexion{background:#3f1010;border-color:#b91c1c;color:#fecaca}}
+.sinconexion button{margin-top:10px;font-weight:600;background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
+.tend{font-weight:700;white-space:nowrap}
+.tend.alza{color:var(--verde)}.tend.baja{color:var(--rojo)}.tend.mixta{color:var(--amarillo)}
+.grafico{width:100%;height:170px;display:block;background:var(--bg2);border:1px solid var(--line);border-radius:10px}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--tx2);font-size:12px;margin:6px 0 0}
+.leyenda i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.senales{list-style:none;margin:0;padding:0}
+.senales li{display:flex;gap:10px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:baseline}
+.senales .hh{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;color:var(--tx2)}
+.senales .ic{width:1.1em;text-align:center;flex:0 0 auto}
+.ic.alza{color:var(--verde)}.ic.baja{color:var(--rojo)}.ic.neutral{color:var(--amarillo)}
+details.glosario{margin:12px 0 0;color:var(--tx2);font-size:13px}
+details.glosario summary{cursor:pointer;font-weight:600}
+.scroll-x{overflow-x:auto}
+
 /* Hoja inferior */
-#velo{position:fixed;inset:0;background:rgba(3,6,14,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+#velo{position:fixed;inset:0;background:rgba(15,20,35,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 #velo.on{opacity:1;pointer-events:auto}
-#hoja{position:fixed;left:0;right:0;bottom:0;max-height:88svh;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:10;max-width:760px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+#hoja{position:fixed;left:0;right:0;bottom:0;max-height:88svh;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:10;max-width:760px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
 #hoja.on{transform:none}
 #hoja .tirador{width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
 #hoja .cab{display:flex;align-items:center;gap:10px;padding:10px 16px 10px;border-bottom:1px solid var(--line)}
 #hoja .cab h2{margin:0;font-size:17px;flex:1;min-width:0}
 #hoja .cerrar{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;min-height:40px}
 #hoja .cuerpo{overflow-y:auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap;font-weight:500}
 .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .resumen{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}
 .meta{color:var(--tx2);font-size:13px;margin:0 0 6px}
@@ -122,9 +204,8 @@ footer{color:var(--tx3);font-size:12px;text-align:center;padding:10px 0 30px}
 .md table{display:block;overflow-x:auto;white-space:normal;font-size:13px}
 .md td,.md th{min-width:90px}
 .md code{background:var(--bg2);padding:1px 5px;border-radius:5px;font-size:13px}
-.md hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.md hr,hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
 .md blockquote{margin:0;padding-left:12px;border-left:3px solid var(--line);color:var(--tx2)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
@@ -134,21 +215,21 @@ footer{color:var(--tx3);font-size:12px;text-align:center;padding:10px 0 30px}
       <h1>OFICINA <span>BTC</span></h1>
       <p class="sub" id="sub">Cargando…</p>
     </div>
-    <div class="reloj" id="reloj" aria-label="Hora de Chile">--:--<br><span style="font-size:8px">CHILE</span></div>
+    <div class="reloj" id="reloj" aria-label="Hora de Chile"><span id="relojHora">--:--</span><br><small id="relojCielo">CHILE</small></div>
   </header>
-  <div class="aviso vivo" id="avisoVivo"><span>⌨️ Los agentes están trabajando en un nuevo briefing…</span></div>
+  <div class="aviso" id="avisoAlarma" role="button" tabindex="0"></div>
+  <div class="aviso vivo" id="avisoVivo"><span>⌨️ Las agentes están trabajando en un nuevo briefing…</span></div>
   <div class="aviso viejo" id="avisoViejo"><span id="avisoViejoTxt"></span><button type="button" id="volver">Volver al último</button></div>
 </div>
 
-<div class="envoltura">
+<div class="envoltura ancha">
   <div class="oficina" id="oficina" aria-label="Oficina virtual de agentes"></div>
-  <p class="ayuda">Toca a un personaje o la pizarra para ver su trabajo completo</p>
+  <p class="ayuda">Toca a una agente, la pizarra o la luz de alarma para ver el detalle<span class="movil"> · desliza ↔ para recorrer la oficina</span></p>
+</div>
 
-  <section class="card" id="cSemaforo">
-    <h2>🚦 SEMÁFORO Y HORARIOS</h2>
-    <div id="semaforo"></div>
-    <div id="horarios" style="margin-top:12px;overflow-x:auto"></div>
-  </section>
+<div class="envoltura">
+  <section class="card"><h2>🚨 LUZ DE ALARMA</h2><div id="alarmaCard"></div></section>
+  <section class="card"><h2>📋 PIZARRA Y HORARIOS</h2><div id="titular"></div><div id="horarios" class="scroll-x" style="margin-top:12px"></div></section>
   <section class="card"><h2>⚠️ CONTRADICCIONES</h2><div id="contradicciones"></div></section>
   <section class="card"><h2>🎯 ESCENARIOS POR ACTIVO</h2><div id="escenarios"></div></section>
   <section class="card"><h2>❓ DATOS NO VERIFICADOS</h2><div id="noVerificados"></div></section>
@@ -167,23 +248,29 @@ footer{color:var(--tx3);font-size:12px;text-align:center;padding:10px 0 30px}
 (() => {
 "use strict";
 const TZ = "America/Santiago";
-const AGENTES = [
-  { k:"calendario", nombre:"Calendario", emoji:"📅", camisa:"#fb923c", camisaOsc:"#c2410c", piel:"#f2c9a0", pelo:"#3b2416", pos:[1.8,1.8] },
-  { k:"tecnico",    nombre:"Técnico",    emoji:"📈", camisa:"#2dd4bf", camisaOsc:"#0f766e", piel:"#c98e62", pelo:"#111827", pos:[17,7.6] },
-  { k:"ballenas",   nombre:"Ballenas",   emoji:"🐋", camisa:"#60a5fa", camisaOsc:"#1d4ed8", piel:"#8d5a3b", pelo:"#e5e7eb", pos:[7.6,17] },
-  { k:"noticias",   nombre:"Noticias",   emoji:"🌍", camisa:"#a78bfa", camisaOsc:"#6d28d9", piel:"#f5d0b5", pelo:"#b45309", pos:[17.3,17.3] },
-  { k:"jefe",       nombre:"Jefe de análisis", emoji:"🧠", camisa:"#334155", camisaOsc:"#1e293b", piel:"#e0ac80", pelo:"#4b5563", pos:[9.55,9.55], jefe:true }
-];
-const COLOR_ESTADO = { listo:"#34d399", parcial:"#fbbf24", "falló":"#f87171", trabajando:"#60a5fa" };
-const TXT_ESTADO = { listo:"Listo", parcial:"Datos sin verificar", "falló":"Falló", trabajando:"Trabajando…" };
-const COLOR_SEM = { verde:"#34d399", amarillo:"#fbbf24", rojo:"#f87171" };
-const NOMBRE_SEM = { verde:"Favorable", amarillo:"Precaución", rojo:"Alto riesgo" };
+const LAT = -33.45, LON = -70.67; // Santiago, para el cielo de la ventana
+const BINANCE = "https://data-api.binance.vision/api/v3/klines";
+const NOTA_TEC = "Señales automáticas de corto plazo: informan condiciones del mercado, no son recomendaciones";
 
-let indice = null, estado = null, briefing = null, idActual = null, verViejo = false;
+/* ---------- Agentes (todas mujeres, estilos distintos) ---------- */
+const AGENTES = [
+  { k:"calendario", nombre:"Calendario", emoji:"📅", pos:[4,6.5],  piel:"#f2c9a0", pelo:"#6b3f1d", peinado:"largo",    ropa:"#fb923c", ropaOsc:"#c2410c", estilo:"blusa",   acento:"#fff7ed", silla:"#fdba74", labios:"#e11d48" },
+  { k:"tecnico",    nombre:"Técnica",    emoji:"📈", pos:[10.5,6.5], piel:"#c98e62", pelo:"#14141c", peinado:"mono",     ropa:"#14b8a6", ropaOsc:"#0f766e", estilo:"blazer",  acento:"#f0fdfa", silla:"#5eead4", labios:"#be185d", lentes:true },
+  { k:"ballenas",   nombre:"Ballenas",   emoji:"🐋", pos:[17,6.5], piel:"#8d5a3b", pelo:"#22150e", peinado:"afro",     ropa:"#3b82f6", ropaOsc:"#1d4ed8", estilo:"sweater", acento:"#bfdbfe", silla:"#93c5fd", labios:"#9f1239", aros:true },
+  { k:"noticias",   nombre:"Noticias",   emoji:"🌍", pos:[4,13],   piel:"#f6d5bd", pelo:"#c2410c", peinado:"bob",      ropa:"#8b5cf6", ropaOsc:"#6d28d9", estilo:"cuello",  acento:"#ede9fe", silla:"#c4b5fd", labios:"#db2777" },
+  { k:"jefe",       nombre:"Jefa de análisis", emoji:"🧠", pos:[10.5,19.5], piel:"#e0ac80", pelo:"#d6d3d1", peinado:"ondulado", ropa:"#1e3a8a", ropaOsc:"#172554", estilo:"blazer", acento:"#fde68a", silla:"#334155", labios:"#be123c", collar:true, jefe:true }
+];
+const VACIO = { k:"proximo", pos:[10.5,13] };
+const COLOR_ESTADO = { listo:"#10b981", parcial:"#f59e0b", "falló":"#ef4444", trabajando:"#3b82f6" };
+const TXT_ESTADO = { listo:"Listo", parcial:"Datos sin verificar", "falló":"Falló", trabajando:"Trabajando…" };
+
+let indice = null, estado = null, briefing = null, briefingUltimo = null;
+let hojaK = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const normEstado = e => { e = String(e||"").toLowerCase(); return e === "fallo" ? "falló" : (COLOR_ESTADO[e] ? e : "parcial"); };
+const verViejo = () => !!(briefing && briefingUltimo && briefing.id !== briefingUltimo.id);
 
 DOMPurify.addHook("afterSanitizeAttributes", n => { if (n.tagName === "A") { n.setAttribute("target","_blank"); n.setAttribute("rel","noopener noreferrer"); } });
 const md = s => DOMPurify.sanitize(marked.parse(String(s || ""), { gfm:true, breaks:false }));
@@ -194,11 +281,32 @@ async function leer(ruta) {
   return r.json();
 }
 
-/* ---------- Tiempo ---------- */
+/* ---------- Tiempo (hora Chile) ---------- */
 const fmtHora = new Intl.DateTimeFormat("es-CL", { timeZone:TZ, hour:"2-digit", minute:"2-digit", hour12:false });
+const fmtHoraSeg = new Intl.DateTimeFormat("es-CL", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false });
 const fmtFecha = new Intl.DateTimeFormat("es-CL", { timeZone:TZ, weekday:"short", day:"numeric", month:"short" });
+const fmtPartes = new Intl.DateTimeFormat("en-US", { timeZone:TZ, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", weekday:"short", hour12:false });
+const DIAS = { Sun:"Dom", Mon:"Lun", Tue:"Mar", Wed:"Mié", Thu:"Jue", Fri:"Vie", Sat:"Sáb" };
+function partes(t) {
+  const o = {}; for (const p of fmtPartes.formatToParts(new Date(t))) o[p.type] = p.value;
+  return { y:+o.year, mo:+o.month, d:+o.day, h:+o.hour % 24, mi:+o.minute, wd:DIAS[o.weekday] || o.weekday };
+}
+const dos = n => String(n).padStart(2, "0");
+function diaHora(t) {
+  const p = partes(t), hoy = partes(Date.now()), man = partes(Date.now() + 86400000);
+  const hh = `${dos(p.h)}:${dos(p.mi)}`;
+  if (p.d === hoy.d && p.mo === hoy.mo && p.y === hoy.y) return `Hoy ${hh}`;
+  if (p.d === man.d && p.mo === man.mo && p.y === man.y) return `Mañana ${hh}`;
+  return `${p.wd} ${dos(p.d)}-${dos(p.mo)} ${hh}`;
+}
+// Fecha + hora de Chile → instante (sirve con horario de verano -03 e invierno -04)
+function chileAInstante(fecha, hora) {
+  const [Y, M, D] = String(fecha).split("-").map(Number), [h, m] = String(hora).split(":").map(Number);
+  for (const off of [3, 4]) { const t = Date.UTC(Y, M - 1, D, h + off, m); const p = partes(t); if (p.d === D && p.h === h && p.mi === m) return t; }
+  return NaN;
+}
 function hace(iso) {
-  const t = Date.parse(iso); if (isNaN(t)) return "sin registro";
+  const t = typeof iso === "number" ? iso : Date.parse(iso); if (isNaN(t)) return "sin registro";
   const m = Math.floor((Date.now() - t) / 60000);
   if (m < 1) return "hace un momento";
   if (m < 60) return `hace ${m} min`;
@@ -206,14 +314,79 @@ function hace(iso) {
   if (h < 24) return `hace ${h} h ${m % 60} min`;
   const d = Math.floor(h / 24); return `hace ${d} día${d > 1 ? "s" : ""}`;
 }
+function cuenta(ms, corto) {
+  if (ms <= 0) return corto ? "AHORA" : "ahora";
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  if (h < 1) return `${dos(m)}:${dos(ss)}`;
+  if (corto) return h < 24 ? `${h}h${dos(m)}` : `${Math.floor(h / 24)}d${h % 24}h`;
+  if (h < 24) return `${h} h ${m} min`;
+  return `${Math.floor(h / 24)} d ${h % 24} h`;
+}
 function fechaLarga(b) {
   const t = Date.parse(b.generado || `${b.fecha}T${b.hora}:00-03:00`);
   return isNaN(t) ? `${b.fecha} ${b.hora}` : `${fmtFecha.format(t)} · ${b.hora}`;
 }
 
+/* ---------- Sol y luna para la ventana ---------- */
+function sol(t) {
+  const r = Math.PI / 180, d = t / 86400000 - 10957.5;
+  const g = (357.529 + 0.98560028 * d) * r, q = 280.459 + 0.98564736 * d;
+  const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * r, e = (23.439 - 0.00000036 * d) * r;
+  const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
+  const gmst = 18.697374558 + 24.06570982441908 * d;
+  const ha = (((gmst * 15 + LON - ra / r) % 360) + 540) % 360 - 180;
+  const lat = LAT * r;
+  const alt = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha * r)) / r;
+  return { alt, ha };
+}
+function faseCielo(s) { return s.alt >= 6 ? "dia" : s.alt >= -6 ? (s.ha < 0 ? "amanecer" : "atardecer") : "noche"; }
+const FASES = {
+  noche:     { a:"#0a1233", b:"#26336a", monte:"#1d2650", nieve:"#7d8fc8", ciudad:"#121a36", piso:"#a5b4fc", pisoOp:.10, nombre:"Noche", icono:"🌙" },
+  amanecer:  { a:"#7ea5dc", b:"#ffcc9c", monte:"#7a6c99", nieve:"#ffe4e6", ciudad:"#5a5276", piso:"#ffc58f", pisoOp:.35, nombre:"Amanecer", icono:"🌅" },
+  dia:       { a:"#3f9fef", b:"#c4e5ff", monte:"#7c88ad", nieve:"#ffffff", ciudad:"#8d9bb3", piso:"#fff3b8", pisoOp:.45, nombre:"Día", icono:"☀️" },
+  atardecer: { a:"#3c4699", b:"#ff9360", monte:"#5a4878", nieve:"#ffc6a3", ciudad:"#3d345a", piso:"#ffad7a", pisoOp:.35, nombre:"Atardecer", icono:"🌇" }
+};
+const ESTRELLAS = [[8,8],[19,20],[27,6],[38,15],[47,4],[55,24],[70,9],[80,19],[92,5],[101,16],[112,8],[121,22],[33,28],[86,30],[60,13],[14,31]];
+const EDIFICIOS = [[0,60,10],[10,54,8],[18,58,12],[30,49,7],[37,56,10],[47,61,9],[56,51,8],[64,57,12],[76,47,6],[82,55,11],[93,60,8],[101,52,9],[110,58,8],[118,50,10]];
+function cieloSVG(t) {
+  const s = sol(t), fase = faseCielo(s), F = FASES[fase], W = 128, Hh = 75;
+  let o = `<defs><linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F.a}"/><stop offset="1" stop-color="${F.b}"/></linearGradient>
+    <radialGradient id="gAstro"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <clipPath id="clipVentana"><rect width="${W}" height="${Hh}"/></clipPath></defs>
+    <g clip-path="url(#clipVentana)"><rect width="${W}" height="${Hh}" fill="url(#gCielo)"/>`;
+  if (fase === "noche") {
+    o += ESTRELLAS.map(([x, y], i) => `<rect class="estrella" style="animation-delay:${(i * .37) % 3}s" x="${x}" y="${y}" width="${i % 3 ? 1.5 : 2}" height="${i % 3 ? 1.5 : 2}" fill="#e0e7ff"/>`).join("");
+    const p = ((((t - 947182440000) / 86400000) % 29.530588853) + 29.530588853) % 29.530588853 / 29.530588853;
+    const f = (1 - Math.cos(2 * Math.PI * p)) / 2, r = 7;
+    const hn = s.ha > 0 ? s.ha - 180 : s.ha + 180; // avance de la noche (-180..180 → medianoche en 0)
+    const mx = Math.max(14, Math.min(114, 64 + hn / 90 * 50)), my = 20 + Math.abs(hn) / 90 * 10;
+    const dx = (p < .5 ? 1 : -1) * 2 * r * f;
+    o += `<circle cx="${mx}" cy="${my}" r="${r * 2.4}" fill="url(#gAstro)" opacity="${.15 + .3 * f}"/>
+      <mask id="mLuna"><circle cx="${mx}" cy="${my}" r="${r}" fill="#fff"/><circle cx="${(mx + dx).toFixed(2)}" cy="${my}" r="${r + .4}" fill="#000"/></mask>
+      <circle cx="${mx}" cy="${my}" r="${r}" fill="#fef3c7" opacity=".12"/>
+      <circle cx="${mx}" cy="${my}" r="${r}" fill="#fef3c7" mask="url(#mLuna)"/>`;
+  } else {
+    const sx = Math.max(10, Math.min(118, 64 + s.ha / 110 * 60)), sy = Math.max(8, Math.min(74, 66 - (s.alt + 4) / 64 * 58));
+    const bajo = fase !== "dia";
+    o += `<circle cx="${sx}" cy="${sy}" r="${bajo ? 20 : 16}" fill="url(#gAstro)" opacity="${bajo ? .7 : .8}"/>
+      <circle cx="${sx}" cy="${sy}" r="${bajo ? 8 : 7}" fill="${bajo ? "#ffb347" : "#ffe45c"}"/>`;
+    if (fase === "dia") o += [[0, 14, 1], [-70, 30, .8]].map(([d, y, e]) => `<g class="nube" style="animation-delay:${d}s"><g transform="translate(0 ${y}) scale(${e})" fill="#fff" opacity=".95"><rect x="0" y="4" width="26" height="6" rx="3"/><rect x="5" y="0" width="12" height="8" rx="4"/><rect x="13" y="2" width="9" height="6" rx="3"/></g></g>`).join("");
+  }
+  // Cordillera de los Andes y ciudad
+  o += `<polygon points="0,75 0,48 12,40 22,45 36,28 47,37 60,24 74,35 88,27 102,39 115,32 128,42 128,75" fill="${F.monte}"/>
+    <polygon points="36,28 31,33 35,32 38,34 41,31" fill="${F.nieve}"/><polygon points="60,24 55,29 59,28 62,30 66,27" fill="${F.nieve}"/>
+    <polygon points="88,27 84,31 87,30 90,32 93,30" fill="${F.nieve}"/><polygon points="115,32 112,35 115,34 118,36" fill="${F.nieve}"/>`;
+  o += EDIFICIOS.map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${Hh - y}" fill="${F.ciudad}"/>`).join("");
+  if (fase === "noche" || fase === "atardecer") {
+    let v = ""; EDIFICIOS.forEach(([x, y, w], i) => { for (let yy = y + 3; yy < Hh - 2; yy += 4) for (let xx = x + 2; xx < x + w - 1; xx += 3) if ((i * 7 + xx * 3 + yy) % 5 < 2) v += `<rect x="${xx}" y="${yy}" width="1.4" height="1.6" fill="#fcd34d" opacity="${fase === "noche" ? .9 : .5}"/>`; });
+    o += v;
+  }
+  return o + `</g>`;
+}
+
 /* ---------- Isometría ---------- */
-const S = 16, C = S * Math.cos(Math.PI / 6), H = S / 2, OX = 200, OY = 165, N = 19, WH = 9;
-const P = (x, y, z = 0) => [OX + (x - y) * C, OY + (x + y) * H - z * S];
+const S = 16, C = S * Math.cos(Math.PI / 6), H = S / 2, NX = 21, NY = 23, WH = 9;
+const P = (x, y, z = 0) => [(x - y) * C, (x + y) * H - z * S];
 const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 const poly = (a, f, extra = "") => `<polygon points="${pts(a)}" fill="${f}" ${extra}/>`;
 function caja(x0, x1, y0, y1, z0, z1, cT, cL, cR, extra = "") {
@@ -221,169 +394,562 @@ function caja(x0, x1, y0, y1, z0, z1, cT, cL, cR, extra = "") {
          poly([P(x0,y1,z1),P(x1,y1,z1),P(x1,y1,z0),P(x0,y1,z0)], cL, extra) +
          poly([P(x1,y0,z1),P(x1,y1,z1),P(x1,y1,z0),P(x1,y0,z0)], cR, extra);
 }
-// Planos de las paredes para dibujar "pegado" en ellas
-const muroDer = (x, z) => { const [X, Y] = P(x, 0, z); return `matrix(0.866 0.5 0 1 ${X.toFixed(1)} ${Y.toFixed(1)})`; };
-const muroIzq = (y, z) => { const [X, Y] = P(0, y, z); return `matrix(0.866 -0.5 0 1 ${X.toFixed(1)} ${Y.toFixed(1)})`; };
-const caraX = (x, y, z) => { const [X, Y] = P(x, y, z); return `matrix(0.866 -0.5 0 1 ${X.toFixed(1)} ${Y.toFixed(1)})`; };
+const mat = (a, b, x, y, z) => { const [X, Y] = P(x, y, z); return `matrix(0.866 ${a} 0 1 ${X.toFixed(1)} ${Y.toFixed(1)})`; };
+const muroDer = (x, z) => mat(0.5, 0, x, 0, z);   // pared del fondo (y = 0)
+const muroIzq = (y, z) => mat(-0.5, 0, 0, y, z);  // pared izquierda (x = 0)
+const caraX = (x, y, z) => mat(-0.5, 0, x, y, z);
+const caraY = (x, y, z) => mat(0.5, 0, x, y, z);
 
 function cortar(txt, max) {
   const pal = String(txt).split(/\s+/), lin = []; let a = "";
   for (const p of pal) { if ((a + " " + p).trim().length > max) { if (a) lin.push(a); a = p; } else a = (a + " " + p).trim(); }
   if (a) lin.push(a); return lin;
 }
-const anchoTxt = (t, px) => [...t].length * px * 0.6;
+const anchoTxt = (t, px) => { const s = String(t); const emo = (s.match(/\p{Extended_Pictographic}/gu) || []).length; return ([...s].length - emo) * px * 0.58 + emo * px * 1.25; };
+const recorta = (t, n) => { const a = [...String(t)]; return a.length > n ? a.slice(0, n - 1).join("") + "…" : String(t); };
 
-function escena() {
-  let s = "";
-  // Piso
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++)
-    s += poly([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)], (i + j) % 2 ? "#232c46" : "#1f2740");
-  // Paredes
-  s += poly([P(0,0,0),P(0,N,0),P(0,N,WH),P(0,0,WH)], "#2b3553");
-  s += poly([P(0,0,0),P(N,0,0),P(N,0,WH),P(0,0,WH)], "#323d5f");
-  s += poly([P(0,0,0),P(0,N,0),P(0,N,.5),P(0,0,.5)], "#1a2136");
-  s += poly([P(0,0,0),P(N,0,0),P(N,0,.5),P(0,0,.5)], "#1f2740");
-  s += poly([P(0,0,WH),P(0,N,WH),P(-.4,N,WH),P(-.4,-.4,WH)], "#475377");
-  s += poly([P(0,0,WH),P(N,0,WH),P(N,-.4,WH),P(-.4,-.4,WH)], "#53608a");
-  // Ventana (pared izquierda)
-  s += `<g transform="${muroIzq(16, 7.6)}" shape-rendering="crispEdges">
-    <rect x="-4" y="-4" width="104" height="66" fill="#3d4870"/>
-    <rect x="0" y="0" width="96" height="58" fill="#0d1530"/>
-    <circle cx="74" cy="14" r="7" fill="#fde68a" opacity=".9"/><circle cx="77" cy="12" r="6" fill="#0d1530"/>
-    ${[[10,8],[24,18],[40,6],[55,22],[88,30],[30,30],[64,4]].map(([x,y])=>`<rect x="${x}" y="${y}" width="2" height="2" fill="#cbd5ff"/>`).join("")}
-    <path d="M0 58 V40 h10 V30 h12 V44 h8 V24 h14 V38 h10 V32 h12 V46 h10 V36 h20 V58Z" fill="#1b2547"/>
-    ${[[14,46],[34,30],[38,38],[58,40],[70,50],[84,42]].map(([x,y])=>`<rect x="${x}" y="${y}" width="3" height="3" fill="#fbbf24" opacity=".8"/>`).join("")}
-    <rect x="46" y="0" width="4" height="58" fill="#3d4870"/><rect x="0" y="27" width="96" height="3" fill="#3d4870"/>
+function escena(t) {
+  const F = FASES[faseCielo(sol(t))];
+  let s = `<defs>
+    <radialGradient id="luzPiso"><stop offset="0" stop-color="#fffdf5" stop-opacity=".75"/><stop offset="1" stop-color="#fffdf5" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gParedI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3eee5"/><stop offset="1" stop-color="#e9e2d6"/></linearGradient>
+    <linearGradient id="gParedD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf6"/><stop offset="1" stop-color="#f3eee5"/></linearGradient>
+    <filter id="blur3" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>`;
+  // Piso claro
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++)
+    s += poly([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)], (i + j) % 2 ? "#efe7da" : "#f6f0e6");
+  // Luz de la ventana sobre el piso
+  s += `<polygon id="luzVentana" points="${pts([P(0,2.5),P(0,10.5),P(4.5,9),P(4.5,1)])}" fill="${F.piso}" opacity="${F.pisoOp}"/>`;
+  // Charcos de luz de las lámparas del techo
+  const noche = F === FASES.noche;
+  for (const [x, y] of [[7,8.5],[14,8.5],[7,15],[14,15],[10.5,21]])
+    s += poly([P(x-3.6,y-3.6),P(x+3.6,y-3.6),P(x+3.6,y+3.6),P(x-3.6,y+3.6)], "url(#luzPiso)", `opacity="${noche ? 1 : .7}"`);
+  // Alfombra de la Jefa
+  s += poly([P(7.1,16.6),P(13.9,16.6),P(13.9,22.4),P(7.1,22.4)], "#cfdcf0");
+  s += poly([P(7.5,17),P(13.5,17),P(13.5,22),P(7.5,22)], "#dfe8f6");
+  // Paredes claras
+  s += poly([P(0,0,0),P(0,NY,0),P(0,NY,WH),P(0,0,WH)], "url(#gParedI)");
+  s += poly([P(0,0,0),P(NX,0,0),P(NX,0,WH),P(0,0,WH)], "url(#gParedD)");
+  s += poly([P(0,0,0),P(0,NY,0),P(0,NY,2.6),P(0,0,2.6)], "#e6ddcf");
+  s += poly([P(0,0,0),P(NX,0,0),P(NX,0,2.6),P(0,0,2.6)], "#efe8dc");
+  s += poly([P(0,0,2.6),P(0,NY,2.6),P(0,NY,2.75),P(0,0,2.75)], "#d8cdbd");
+  s += poly([P(0,0,2.6),P(NX,0,2.6),P(NX,0,2.75),P(0,0,2.75)], "#ddd3c3");
+  s += poly([P(0,0,0),P(0,NY,0),P(0,NY,.35),P(0,0,.35)], "#cfc3b1");
+  s += poly([P(0,0,0),P(NX,0,0),P(NX,0,.35),P(0,0,.35)], "#d9cebd");
+  // Franja de luz cálida bajo el techo
+  s += poly([P(0,0,8.55),P(0,NY,8.55),P(0,NY,9),P(0,0,9)], "#fffbea");
+  s += poly([P(0,0,8.55),P(NX,0,8.55),P(NX,0,9),P(0,0,9)], "#fffdf2");
+  s += poly([P(0,0,WH),P(0,NY,WH),P(-.4,NY,WH),P(-.4,-.4,WH)], "#d9cfbf");
+  s += poly([P(0,0,WH),P(NX,0,WH),P(NX,-.4,WH),P(-.4,-.4,WH)], "#e2d9ca");
+  // Ventana (pared izquierda) con el cielo real de Santiago
+  s += `<g transform="${muroIzq(10.5, 8.55)}">
+    <rect x="-6" y="-6" width="140" height="87" rx="2" fill="#ffffff" stroke="#d6cdbf" stroke-width="1"/>
+    <g id="ventana">${cieloSVG(t)}</g>
+    <rect x="62" y="0" width="4" height="75" fill="#ffffff"/><rect x="0" y="35" width="128" height="4" fill="#ffffff"/>
+    <rect x="-9" y="75" width="146" height="6" fill="#f4efe6" stroke="#d6cdbf" stroke-width=".8"/>
   </g>`;
-  // Reloj (pared izquierda)
-  s += `<g transform="${muroIzq(8.6, 7.4)}">
-    <rect x="0" y="0" width="44" height="20" rx="3" fill="#0a0f1f" stroke="#475377" stroke-width="2"/>
-    <text id="relojMuro" x="22" y="14.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#34d399">--:--</text>
+  // Reloj de pared
+  s += `<g transform="${muroIzq(16.5, 8)}">
+    <rect x="0" y="0" width="48" height="22" rx="4" fill="#1f2937" stroke="#94a3b8" stroke-width="2"/>
+    <text id="relojMuro" x="24" y="15.5" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" fill="#34d399">--:--</text>
+    <text x="24" y="31" text-anchor="middle" font-family="system-ui" font-size="6" font-weight="700" fill="#8a8170">HORA CHILE</text>
   </g>`;
-  // Póster BTC
-  s += `<g transform="${muroIzq(5.2, 5.2)}"><rect width="30" height="30" rx="3" fill="#f7931a"/><text x="15" y="22" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="system-ui">₿</text></g>`;
+  // Póster BTC y cuadro
+  s += `<g transform="${muroIzq(19.5, 6)}"><rect width="34" height="34" rx="3" fill="#f7931a"/><text x="17" y="25" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="system-ui">₿</text></g>`;
+  // Lámpara de pared
+  for (const y of [13, 22.3]) s += `<g transform="${muroIzq(y, 6.6)}"><rect x="0" y="0" width="10" height="6" rx="2" fill="#fde68a"/><rect x="2" y="6" width="6" height="6" fill="#d6cdbf"/><ellipse cx="5" cy="-3" rx="10" ry="6" fill="#fffbe6" opacity=".7" filter="url(#blur3)"/></g>`;
   return s;
 }
 
 function pizarra(b) {
-  const col = COLOR_SEM[b?.semaforo?.color] || "#7a84a0";
-  const lam = c => b?.semaforo?.color === c;
-  const tit = cortar(b?.semaforo?.titulo || NOMBRE_SEM[b?.semaforo?.color] || "Sin datos", 15).slice(0, 3);
+  const tit = cortar(tituloDia(b) || "Sin briefing todavía", 26).slice(0, 2);
   const prox = proximoHorario(b);
-  const proxTxt = prox ? cortar(`${prox.hora} · ${prox.evento}`, 25).slice(0, 2) : ["Sin horarios"];
-  return `<g class="pizarra" role="button" tabindex="0" aria-label="Pizarra: semáforo del día" data-k="pizarra" transform="${muroDer(5.3, 8.4)}">
-    <rect x="-5" y="-5" width="126" height="94" rx="3" fill="#7c5a3a"/>
-    <rect x="0" y="0" width="116" height="84" fill="#183a30"/>
-    <text x="6" y="11" font-size="7.5" font-weight="800" fill="#e2f3ea" letter-spacing=".6" font-family="system-ui">SEMÁFORO DEL DÍA</text>
-    <rect x="6" y="16" width="20" height="54" rx="5" fill="#0b1220"/>
-    ${[["rojo",26],["amarillo",43],["verde",60]].map(([c,y])=>`<circle cx="16" cy="${y}" r="6.5" fill="${COLOR_SEM[c]}" opacity="${lam(c)?1:.18}" class="${lam(c)?"lampara-on":""}"/>`).join("")}
-    ${tit.map((l,i)=>`<text x="32" y="${27+i*11}" font-size="9.5" font-weight="800" fill="${i===0?col:"#f1f5f9"}" font-family="system-ui">${esc(l)}</text>`).join("")}
-    <text x="32" y="${Math.max(54, 27+tit.length*11+4)}" font-size="7" font-weight="700" fill="#fde68a" font-family="system-ui">⏰ PRÓXIMO</text>
-    ${proxTxt.map((l,i)=>`<text x="32" y="${Math.max(54, 27+tit.length*11+4)+9+i*8.5}" font-size="7" fill="#e2f3ea" font-family="system-ui">${esc(l)}</text>`).join("")}
-    <rect x="70" y="80" width="18" height="3" fill="#f8fafc" opacity=".7"/>
+  const proxTxt = prox ? cortar(`${prox.hora} · ${prox.evento}`, 38).slice(0, 2) : ["Sin horarios"];
+  const roja = eventosRojos(briefingUltimo).find(e => e.t > Date.now());
+  const y0 = 23 + tit.length * 11;
+  return `<g class="pizarra" role="button" tabindex="0" aria-label="Pizarra del día" data-k="pizarra" transform="${muroDer(2, 8.75)}">
+    <rect x="-4" y="-4" width="152" height="88" rx="3" fill="#c3c9d2"/>
+    <rect x="0" y="0" width="144" height="80" fill="#fefefe"/>
+    <text x="7" y="10" font-size="7" font-weight="800" fill="#2563eb" letter-spacing=".5" font-family="system-ui">PIZARRA DEL DÍA</text>
+    ${tit.map((l, i) => `<text x="7" y="${22 + i * 11}" font-size="10" font-weight="800" fill="#1f2937" font-family="system-ui">${esc(l)}</text>`).join("")}
+    <rect x="7" y="${y0 - 5}" width="130" height=".8" fill="#cbd5e1"/>
+    <text x="7" y="${y0 + 3}" font-size="6.5" font-weight="800" fill="#b45309" font-family="system-ui">⏰ PRÓXIMO</text>
+    ${proxTxt.map((l, i) => `<text x="7" y="${y0 + 11.5 + i * 8}" font-size="6.5" fill="#334155" font-family="system-ui">${esc(l)}</text>`).join("")}
+    <text x="7" y="75.5" font-size="6.5" font-weight="700" fill="#dc2626" font-family="system-ui">${roja ? `🔴 Noticia roja EE.UU. en <tspan data-cuenta="${roja.t}"></tspan>` : "🔴 Sin noticias rojas pendientes"}</text>
+    <rect x="100" y="80" width="34" height="3" fill="#94a3b8"/><rect x="104" y="79" width="7" height="2" fill="#2563eb"/><rect x="114" y="79" width="7" height="2" fill="#dc2626"/>
   </g>`;
 }
 
-function puesto(a, info) {
-  const est = normEstado(info.estado), trab = est === "trabajando";
-  const [cx, cy] = a.pos, hx = a.jefe ? 1.7 : 1.4, hy = 0.9, dz = 1.2;
-  const [X, Y] = P(cx, cy, 0);
-  let s = `<g class="puesto ${trab ? "trabajando" : ""}" role="button" tabindex="0" data-k="${a.k}" aria-label="${esc(a.nombre)}: ${esc(TXT_ESTADO[est])}. Ver trabajo completo">`;
-  s += `<rect x="${X-50}" y="${Y-112}" width="100" height="134" fill="transparent"/>`;
-  // Sombra y alfombra
-  if (a.jefe) s += poly([P(cx-3,cy-3),P(cx+3,cy-3),P(cx+3,cy+3),P(cx-3,cy+3)], "#3b2a4a", 'opacity=".7"');
-  s += poly([P(cx-hx-.2,cy-hy-.2),P(cx+hx+.2,cy-hy-.2),P(cx+hx+.2,cy+hy+.2),P(cx-hx-.2,cy+hy+.2)], "#000", 'opacity=".25"');
-  // Silla + persona (detrás del escritorio)
-  const px = X + 5, py = Y;
-  s += `<g shape-rendering="crispEdges">
-    <rect x="${px-13}" y="${py-60}" width="26" height="28" rx="3" fill="#0f172a"/>
-    <g class="persona"><g class="cuerpo-g">
-      <rect x="${px-10}" y="${py-50}" width="20" height="22" fill="${a.camisa}"/>
-      <rect x="${px-10}" y="${py-50}" width="4" height="22" fill="${a.camisaOsc}"/>
-      ${a.jefe ? `<rect x="${px-1.5}" y="${py-50}" width="3" height="12" fill="#facc15"/><rect x="${px-5}" y="${py-50}" width="10" height="3" fill="#f8fafc"/>` : ""}
-      <rect x="${px-7}" y="${py-66}" width="14" height="15" fill="${a.piel}"/>
-      <rect x="${px-8}" y="${py-69}" width="16" height="6" fill="${a.pelo}"/>
-      <rect x="${px-8}" y="${py-64}" width="3" height="6" fill="${a.pelo}"/>
-      <rect x="${px-4}" y="${py-59}" width="2" height="3" fill="#111"/>
-      <rect x="${px+2}" y="${py-59}" width="2" height="3" fill="#111"/>
-      <rect x="${px-2}" y="${py-54}" width="4" height="1.5" fill="#7c2d12" opacity=".6"/>
-      ${a.jefe ? `<rect x="${px-5}" y="${py-60}" width="10" height="1.5" fill="#111" opacity=".8"/>` : ""}
-    </g></g></g>`;
-  // Escritorio
-  s += caja(cx-hx, cx+hx, cy-hy, cy+hy, 0, dz, a.jefe ? "#a47148" : "#8b6b4a", a.jefe ? "#7a5233" : "#6b5136", a.jefe ? "#5e3f27" : "#54402b");
-  // Teclado y manos
-  s += caja(cx-.5, cx+.5, cy-.55, cy-.15, dz, dz+.08, "#cbd5e1", "#94a3b8", "#64748b");
-  s += `<g shape-rendering="crispEdges">
-    <rect class="mano" x="${px-11}" y="${py-34}" width="6" height="5" fill="${a.piel}"/>
-    <rect class="mano d" x="${px+5}" y="${py-34}" width="6" height="5" fill="${a.piel}"/></g>`;
-  // Taza
-  s += caja(cx+hx-.55, cx+hx-.25, cy+.2, cy+.5, dz, dz+.45, "#f8fafc", "#e2e8f0", "#cbd5e1");
-  // Monitor (pantalla mirando hacia adelante-derecha)
-  const mx0 = cx-hx+.1, mx1 = mx0+.25, my0 = cy-.8, my1 = cy+.7, mz0 = dz+.2, mz1 = dz+1.55;
-  s += caja(mx0-.05, mx1, cy-.1, cy+.1, dz, mz0, "#334155", "#1e293b", "#0f172a");
-  s += caja(mx0, mx1, my0, my1, mz0, mz1, "#1e293b", "#0f172a", "#111827");
+function alarmaSVG() {
+  return `<g id="alarma" class="alarma" role="button" tabindex="0" data-k="alarma" aria-label="Luz de alarma de noticias" transform="${muroDer(12.6, 8.7)} scale(1.3)">
+    <rect x="-4" y="-8" width="40" height="64" fill="transparent"/>
+    <circle class="al-halo" cx="16" cy="12" r="18" fill="currentColor" filter="url(#blur3)"/>
+    <rect x="4" y="19" width="24" height="5" rx="1.5" fill="#94a3b8"/>
+    <path class="al-domo" d="M7 19 v-7 a9 9 0 0 1 18 0 v7 z"/>
+    <rect class="al-brillo" x="10" y="8" width="3" height="7" rx="1.5"/>
+    <rect x="0" y="28" width="32" height="14" rx="2.5" fill="#1f2937" stroke="#94a3b8" stroke-width="1"/>
+    <text id="alarmaTxt" class="al-txt" x="16" y="38" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace,monospace">--:--</text>
+    <text x="16" y="50" text-anchor="middle" font-size="5.5" font-weight="800" fill="#8a8170" letter-spacing=".6" font-family="system-ui">ALARMA</text>
+  </g>`;
+}
+
+/* ---------- Personajes (pixel) ---------- */
+function persona(a, u, v) {
+  const pe = a.pelo, pi = a.piel;
+  const R = (x, y, w, h, f, ex = "") => `<rect x="${u + x}" y="${v + y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+  const atras = {
+    largo: R(-9,-70,18,35,pe),
+    mono: "",
+    afro: R(-13,-78,26,25,pe,'rx="8"'),
+    bob: R(-10,-71,20,19,pe,'rx="2"'),
+    ondulado: R(-10,-71,20,32,pe,'rx="3"') + R(-12,-46,4,6,pe) + R(8,-46,4,6,pe)
+  }[a.peinado] || "";
+  const frente = {
+    largo: R(-8,-71,16,6,pe) + R(-8,-66,2,14,pe) + R(6,-66,2,14,pe) + R(-6,-66,6,2,pe),
+    mono: R(-4,-79,8,7,pe,'rx="3"') + R(-8,-72,16,6,pe) + R(-8,-67,2,5,pe) + R(6,-67,2,5,pe),
+    afro: R(-10,-74,20,7,pe,'rx="2"') + R(-12,-68,4,12,pe) + R(8,-68,4,12,pe),
+    bob: R(-9,-72,18,7,pe) + R(-7,-66,9,3,pe) + R(-10,-66,4,14,pe) + R(6,-66,4,14,pe),
+    ondulado: R(-9,-72,18,7,pe) + R(-10,-66,3,18,pe) + R(7,-66,3,18,pe) + R(1,-66,5,2,pe) + R(-11,-56,2,4,pe) + R(9,-56,2,4,pe)
+  }[a.peinado] || "";
+  const ropa = {
+    blazer: `<polygon points="${u-4},${v-50} ${u+4},${v-50} ${u},${v-41}" fill="${a.acento}"/>` + R(-6,-50,2,12,a.ropaOsc) + R(4,-50,2,12,a.ropaOsc) + R(-.8,-37,1.6,1.6,"#e5e7eb"),
+    blusa: R(-5,-51,4,3,a.acento) + R(1,-51,4,3,a.acento) + R(-.5,-46,1,1.5,a.acento) + R(-.5,-42,1,1.5,a.acento) + R(-.5,-38,1,1.5,a.acento),
+    sweater: R(-10,-44,20,2,a.acento) + R(-10,-38,20,2,a.acento) + R(-4,-51,8,2,a.ropaOsc),
+    cuello: R(-4,-53,8,4,a.ropaOsc) + R(-10,-41,20,1.5,a.ropaOsc,'opacity=".5"')
+  }[a.estilo] || "";
+  return `${atras}
+    ${R(-10,-50,20,23,a.ropa,'rx="2"')}${R(-10,-50,4,23,a.ropaOsc,'rx="1"')}${ropa}
+    ${a.collar ? R(-4,-48,8,1,"#fcd34d") + R(-1,-47,2,2,"#facc15") : ""}
+    ${R(-3,-53,6,3,pi)}
+    ${R(-7,-66,14,15,pi)}
+    ${frente}
+    ${R(-4,-60,2,3,"#1f2937")}${R(2,-60,2,3,"#1f2937")}${R(-5,-61,1,1,"#1f2937")}${R(4,-61,1,1,"#1f2937")}
+    ${R(-6,-56,2,1,"#f9a8a8",'opacity=".85"')}${R(4,-56,2,1,"#f9a8a8",'opacity=".85"')}
+    ${R(-2,-55,4,1.5,a.labios)}
+    ${a.aros ? `<circle cx="${u-8}" cy="${v-55}" r="2" fill="none" stroke="#facc15" stroke-width="1"/><circle cx="${u+8}" cy="${v-55}" r="2" fill="none" stroke="#facc15" stroke-width="1"/>` : R(-8,-57,1.5,2,"#facc15") + R(6.5,-57,1.5,2,"#facc15")}
+    ${a.lentes ? `<rect x="${u-6.5}" y="${v-62}" width="5" height="4.5" fill="#fff" fill-opacity=".25" stroke="#1f2937" stroke-width="1"/><rect x="${u+1.5}" y="${v-62}" width="5" height="4.5" fill="#fff" fill-opacity=".25" stroke="#1f2937" stroke-width="1"/>` + R(-1.5,-60.5,3,1,"#1f2937") : ""}`;
+}
+
+function monitor(cx, cy, hx, dz, k, pantalla) {
+  const mx0 = cx - hx + .1, mx1 = mx0 + .25, my0 = cy - .8, my1 = cy + .7, mz0 = dz + .2, mz1 = dz + 1.55;
+  let s = caja(mx0 - .05, mx1, cy - .1, cy + .1, dz, mz0, "#94a3b8", "#64748b", "#475569");
+  s += caja(mx0, mx1, my0, my1, mz0, mz1, "#475569", "#334155", "#1e293b");
   const sw = (my1 - my0) * S - 3, sh = (mz1 - mz0) * S - 3;
-  const pantallaCol = est === "falló" ? "#7f1d1d" : "#0b2a3a";
-  const lc = est === "falló" ? "#fca5a5" : a.camisa;
-  s += `<g transform="${caraX(mx1+.001, my1, mz1)}"><g transform="translate(1.5 1.5)">
-    <rect class="pantalla" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="${pantallaCol}"/>
-    <clipPath id="cl-${a.k}"><rect width="${sw.toFixed(1)}" height="${sh.toFixed(1)}"/></clipPath>
-    <g clip-path="url(#cl-${a.k})"><g class="lineas">
-      ${est === "falló" ? `<text x="${(sw/2).toFixed(1)}" y="${(sh/2+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="#fecaca" font-weight="800">✕</text>` :
-        [0,1,2,3,4,5].map(i=>`<rect x="2" y="${2+i*3.2}" width="${[14,9,16,7,12,10][i]}" height="1.6" fill="${lc}" opacity=".85"/>`).join("")}
-    </g></g></g></g>`;
-  s += `</g>`;
+  return s + `<g transform="${caraX(mx1 + .001, my1, mz1)}"><g transform="translate(1.5 1.5)">
+    <clipPath id="cl-${k}"><rect width="${sw.toFixed(1)}" height="${sh.toFixed(1)}"/></clipPath>
+    <g clip-path="url(#cl-${k})">${pantalla(sw, sh)}</g></g></g>`;
+}
+
+function puesto(a, info) {
+  const est = normEstado(info.estado), vivo = a.k === "tecnico", trab = vivo || est === "trabajando";
+  const [cx, cy] = a.pos, hx = a.jefe ? 1.9 : 1.4, hy = a.jefe ? 1.1 : .9, dz = 1.2;
+  const [X, Y] = P(cx, cy, 0);
+  const u = X + 5, v = a.jefe ? Y - 4 : Y;
+  let s = `<g class="puesto ${trab ? "trabajando" : ""}" role="button" tabindex="0" data-k="${a.k}" aria-label="${esc(a.nombre)}: ${vivo ? "en vivo" : esc(TXT_ESTADO[est])}. Ver detalle">`;
+  s += `<rect x="${X - 45}" y="${v - 82}" width="90" height="${Y - v + 110}" fill="transparent"/>`;
+  s += poly([P(cx-hx-.2,cy-hy-.2),P(cx+hx+.2,cy-hy-.2),P(cx+hx+.2,cy+hy+.2),P(cx-hx-.2,cy+hy+.2)], "#8a7a62", 'opacity=".18"');
+  // Silla + persona
+  s += a.jefe ? `<rect x="${u-15}" y="${v-68}" width="30" height="40" rx="5" fill="${a.silla}"/><rect x="${u-12}" y="${v-65}" width="24" height="6" rx="3" fill="#475569"/>`
+              : `<rect x="${u-13}" y="${v-61}" width="26" height="32" rx="4" fill="${a.silla}"/><rect x="${u-10}" y="${v-58}" width="20" height="4" rx="2" fill="#fff" opacity=".35"/>`;
+  s += `<g shape-rendering="crispEdges"><g class="persona"><g class="cuerpo-g">${persona(a, u, v)}</g></g></g>`;
+  // Escritorio
+  s += a.jefe ? caja(cx-hx, cx+hx, cy-hy, cy+hy, 0, dz, "#a87650", "#86593a", "#6e482e")
+              : caja(cx-hx, cx+hx, cy-hy, cy+hy, 0, dz, "#e7cfa8", "#cdae84", "#b8976d");
+  if (a.jefe) s += `<g transform="${caraY(cx - .9, cy + hy, dz - .25)}"><rect width="30" height="8" rx="1" fill="#facc15"/><text x="15" y="6.2" text-anchor="middle" font-size="5.5" font-weight="800" fill="#713f12" font-family="system-ui">JEFA</text></g>`;
+  // Teclado y manos
+  s += caja(cx-.5, cx+.5, cy-.55, cy-.15, dz, dz+.08, "#f8fafc", "#cbd5e1", "#94a3b8");
+  s += `<g shape-rendering="crispEdges"><rect class="mano" x="${u-11}" y="${v-34}" width="6" height="5" fill="${a.piel}"/><rect class="mano d" x="${u+5}" y="${v-34}" width="6" height="5" fill="${a.piel}"/></g>`;
+  // Taza y extras
+  s += caja(cx+hx-.55, cx+hx-.25, cy+.2, cy+.5, dz, dz+.45, "#ffffff", "#e2e8f0", "#cbd5e1");
+  if (a.jefe) s += caja(cx+.4, cx+1.3, cy+.1, cy+.8, dz, dz+.12, "#e2e8f0", "#94a3b8", "#64748b") + caja(cx-1.4, cx-.9, cy+.5, cy+.9, dz, dz+.3, "#fef3c7", "#fde68a", "#fcd34d");
+  // Monitor
+  const falla = est === "falló" && !vivo;
+  const lc = falla ? "#fca5a5" : a.ropa;
+  s += monitor(cx, cy, hx, dz, a.k, (sw, sh) => {
+    let p = `<rect class="pantalla" width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="${falla ? "#7f1d1d" : "#0c2a3b"}"/>`;
+    if (falla) return p + `<text x="${(sw/2).toFixed(1)}" y="${(sh/2+4).toFixed(1)}" font-size="11" text-anchor="middle" fill="#fecaca" font-weight="800">✕</text>`;
+    if (vivo && tec.ok) {
+      const ult = tec.velas["1m"].slice(-10), hi = Math.max(...ult.map(k => k.h)), lo = Math.min(...ult.map(k => k.l)), r = (hi - lo) || 1;
+      return p + ult.map((k, i) => { const y1 = 2 + (hi - Math.max(k.o, k.c)) / r * (sh - 4), y2 = 2 + (hi - Math.min(k.o, k.c)) / r * (sh - 4);
+        return `<rect x="${(1 + i * (sw - 2) / 10).toFixed(1)}" y="${y1.toFixed(1)}" width="1.6" height="${Math.max(1, y2 - y1).toFixed(1)}" fill="${k.c >= k.o ? "#4ade80" : "#f87171"}"/>`; }).join("");
+    }
+    return p + `<g class="lineas">${[0,1,2,3,4,5].map(i => `<rect x="2" y="${2+i*3.2}" width="${[14,9,16,7,12,10][i]}" height="1.6" fill="${lc}" opacity=".85"/>`).join("")}</g>`;
+  });
+  return s + `</g>`;
+}
+
+function puestoVacio() {
+  const [cx, cy] = VACIO.pos, hx = 1.4, hy = .9, dz = 1.2, [X, Y] = P(cx, cy, 0), u = X + 5;
+  let s = `<g aria-label="Escritorio vacío: próximamente un sexto agente">`;
+  s += poly([P(cx-hx-.2,cy-hy-.2),P(cx+hx+.2,cy-hy-.2),P(cx+hx+.2,cy+hy+.2),P(cx-hx-.2,cy+hy+.2)], "#8a7a62", 'opacity=".18"');
+  s += `<rect x="${u-11}" y="${Y-50}" width="26" height="30" rx="4" fill="#d1d5db"/><rect x="${u-8}" y="${Y-47}" width="20" height="4" rx="2" fill="#fff" opacity=".5"/>`;
+  s += caja(cx-hx, cx+hx, cy-hy, cy+hy, 0, dz, "#e7cfa8", "#cdae84", "#b8976d");
+  s += caja(cx-.2, cx+.7, cy-.3, cy+.5, dz, dz+.55, "#d9b48a", "#c09366", "#a67c52");
+  s += caja(cx+.1, cx+.4, cy+.55, cy+.8, dz, dz+.02, "#fde047", "#facc15", "#eab308");
+  s += monitor(cx, cy, hx, dz, "vacio", (sw, sh) => `<rect width="${sw.toFixed(1)}" height="${sh.toFixed(1)}" fill="#334155"/><rect x="2" y="2" width="5" height="2" fill="#475569"/>`);
+  return s + `</g>`;
+}
+
+function planta(x, y, grande) {
+  const e = grande ? 1.3 : 1;
+  let s = caja(x-.45*e, x+.45*e, y-.45*e, y+.45*e, 0, .9*e, "#e7e5e4", "#d6d3d1", "#a8a29e");
+  const [X, Y] = P(x, y, .9 * e);
+  return s + `<g shape-rendering="crispEdges" transform="translate(${X} ${Y}) scale(${e})"><rect x="-9" y="-22" width="18" height="20" fill="#15803d"/><rect x="-13" y="-14" width="8" height="10" fill="#16a34a"/><rect x="5" y="-18" width="8" height="12" fill="#22c55e"/><rect x="-4" y="-29" width="8" height="8" fill="#22c55e"/><rect x="-1" y="-35" width="5" height="7" fill="#4ade80"/></g>`;
+}
+function estante() {
+  const x0 = 17.4, x1 = 20.6, y0 = 0, y1 = .9;
+  let s = caja(x0, x1, y0, y1, 0, 4.2, "#e7cfa8", "#cdae84", "#b8976d");
+  const colores = ["#ef4444","#3b82f6","#f59e0b","#10b981","#8b5cf6","#ec4899","#0ea5e9","#f97316"];
+  for (const z of [1.1, 2.4, 3.6]) {
+    s += poly([P(x0,y1,z),P(x1,y1,z),P(x1,y1,z-.08),P(x0,y1,z-.08)], "#a67c52");
+    for (let i = 0; i < 8; i++) { const xa = x0 + .2 + i * .36; s += poly([P(xa,y1,z),P(xa+.26,y1,z),P(xa+.26,y1,z+.8 - (i%3)*.12),P(xa,y1,z+.8 - (i%3)*.12)], colores[(i + z * 3 | 0) % 8]); }
+  }
   return s;
 }
 
-function letrero(a, info) {
-  const est = normEstado(info.estado);
-  const [X, Y] = P(a.pos[0], a.pos[1], 0);
-  const nombre = `${a.emoji} ${a.nombre}`;
-  const linea2 = est === "trabajando" ? "trabajando ahora…" : `último trabajo ${hace(info.actualizado)}`;
-  const w = Math.max(96, Math.max(anchoTxt(nombre, 10) + 30, anchoTxt(linea2, 8) + 14));
-  const x = X + 5 - w / 2, y = Y - 106;
-  let s = `<g class="puesto-l" data-k="${a.k}" style="cursor:pointer">
-    <rect class="marco" x="${x}" y="${y}" width="${w}" height="28" rx="6" fill="#0b1220" stroke="${a.camisa}" stroke-width="1.5" opacity=".95"/>
-    <text x="${x+8}" y="${y+12}" font-size="10" font-weight="800" fill="#f1f5f9" font-family="system-ui">${esc(nombre)}</text>
-    <circle cx="${x+w-11}" cy="${y+8.5}" r="4.5" fill="${COLOR_ESTADO[est]}" class="${est==="trabajando"?"pulso":""}"/>
-    <text x="${x+8}" y="${y+23}" font-size="8" fill="#a7b0c8" font-family="system-ui">${esc(linea2)}</text>
-    <path d="M${X+1} ${y+28} l4 5 l4 -5Z" fill="${a.camisa}"/>`;
-  if (est === "parcial") {
-    const bx = x + w - 34, by = y - 15;
-    s += `<g class="burbuja"><rect x="${bx}" y="${by}" width="44" height="15" rx="7.5" fill="#f472b6"/>
-      <path d="M${bx+10} ${by+14} l3 5 l4 -5Z" fill="#f472b6"/>
-      <text x="${bx+22}" y="${by+10.6}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3b0a24" font-family="system-ui">revisar</text></g>`;
+/* ---------- Letreros ---------- */
+function letrero(o) {
+  // o: {k, X, Y, l1, der, derCol, l2, l2col, color, punto, pulso, punteado, burbuja}
+  const fs1 = 10.5, fs2 = 8.5;
+  const w = Math.round(Math.max(96, anchoTxt(o.l1, fs1) + (o.der ? anchoTxt(o.der, fs1) + 10 : 0) + (o.burbuja ? 52 : 0) + (o.punto ? 26 : 16), anchoTxt(o.l2, fs2) + 16));
+  const x = o.X + 5 - w / 2, y = o.Y - 106;
+  let s = `<g class="puesto-l" ${o.k ? `data-k="${o.k}"` : 'style="cursor:default"'}>
+    <rect x="${x}" y="${y}" width="${w}" height="29" rx="6" fill="#ffffff" stroke="${o.color}" stroke-width="1.6" ${o.punteado ? 'stroke-dasharray="4 3"' : ""} opacity=".97"/>
+    <rect x="${x}" y="${y}" width="4" height="29" rx="2" fill="${o.color}" ${o.punteado ? 'opacity="0"' : ""}/>
+    <text x="${x + 9}" y="${y + 12.5}" font-size="${fs1}" font-weight="800" fill="#1f2937" font-family="system-ui">${esc(o.l1)}</text>
+    ${o.der ? `<text x="${x + w - (o.punto ? 20 : 8)}" y="${y + 12.5}" text-anchor="end" font-size="${fs1}" font-weight="800" fill="${o.derCol || "#1f2937"}" font-family="system-ui" style="font-variant-numeric:tabular-nums">${esc(o.der)}</text>` : ""}
+    ${o.punto ? `<circle cx="${x + w - 10}" cy="${y + 8.5}" r="4.2" fill="${o.punto}" class="${o.pulso ? "pulso" : ""}"/>` : ""}
+    <text x="${x + 9}" y="${y + 24}" font-size="${fs2}" fill="${o.l2col || "#4b5563"}" font-weight="${o.l2col ? 700 : 400}" font-family="system-ui">${esc(o.l2)}</text>
+    <path d="M${o.X + 1} ${y + 29} l4 5 l4 -5Z" fill="${o.punteado ? "#9ca3af" : o.color}"/>`;
+  if (o.burbuja) {
+    const bx = x + w - 66, by = y + 2.5;
+    s += `<rect x="${bx}" y="${by}" width="44" height="13" rx="6.5" fill="#f9a8d4"/>
+      <text x="${bx + 22}" y="${by + 9.6}" text-anchor="middle" font-size="8" font-weight="800" fill="#831843" font-family="system-ui">revisar</text>`;
   }
   return s + `</g>`;
+}
+function letreroAgente(a, info) {
+  const [X, Y0] = P(a.pos[0], a.pos[1], 0), Y = a.jefe ? Y0 - 4 : Y0;
+  if (a.k === "tecnico") {
+    const ult = tec.senales[0];
+    if (!tec.ok) return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, l2: tec.cargando ? "conectando con Binance…" : "sin conexión con Binance", l2col: tec.cargando ? "#6b7280" : "#dc2626", color:a.ropa, punto: tec.cargando ? "#9ca3af" : "#ef4444" });
+    return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, der: nf0.format(tec.precio), derCol:"#0f766e", l2: ult ? recorta(`${fmtHora.format(ult.t)} ${ult.icono} ${ult.corto}`, 30) : "sin señales recientes", color:a.ropa, punto:"#10b981", pulso:true });
+  }
+  const est = normEstado(info.estado);
+  const l2 = est === "trabajando" ? "trabajando ahora…" : `último trabajo ${hace(info.actualizado)}`;
+  return letrero({ k:a.k, X, Y, l1:`${a.emoji} ${a.nombre}`, l2, color:a.ropa, punto:COLOR_ESTADO[est], pulso: est === "trabajando", burbuja: est === "parcial" });
 }
 
 function infoPuesto(k) {
   const ag = briefing?.agentes?.[k] || {};
-  if (!verViejo && estado?.puestos?.[k]) return { estado: estado.puestos[k].estado, actualizado: estado.puestos[k].actualizado || briefing?.generado };
+  if (!verViejo() && estado?.puestos?.[k]) return { estado: estado.puestos[k].estado, actualizado: estado.puestos[k].actualizado || briefing?.generado };
   return { estado: ag.estado || "parcial", actualizado: briefing?.generado || "" };
 }
 
 function dibujarOficina() {
-  const orden = ["calendario","tecnico","ballenas","jefe","noticias"].map(k => AGENTES.find(a => a.k === k));
-  let s = `<svg viewBox="-20 10 440 458" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oficina isométrica con cinco puestos de agentes">
-    <defs><filter id="brillo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
-  s += escena() + pizarra(briefing);
-  // Plantas
-  for (const [x, y] of [[17,2.2],[2.2,17]]) {
-    s += caja(x-.5, x+.5, y-.5, y+.5, 0, .9, "#9a3412", "#7c2d12", "#5c2310");
-    const [X, Y] = P(x, y, .9);
-    s += `<g shape-rendering="crispEdges"><rect x="${X-9}" y="${Y-22}" width="18" height="20" fill="#15803d"/><rect x="${X-13}" y="${Y-14}" width="8" height="10" fill="#16a34a"/><rect x="${X+5}" y="${Y-18}" width="8" height="12" fill="#22c55e"/><rect x="${X-4}" y="${Y-28}" width="8" height="8" fill="#22c55e"/></g>`;
-  }
-  for (const a of orden) s += puesto(a, infoPuesto(a.k));
-  for (const a of orden) s += letrero(a, infoPuesto(a.k));
-  s += `</svg>`;
+  const ahora = Date.now();
+  let s = `<svg id="svgOficina" viewBox="-336 -170 642 528" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oficina isométrica con las agentes de análisis">`;
+  s += escena(ahora) + pizarra(briefing) + alarmaSVG() + estante();
+  // Objetos ordenados por profundidad (x + y)
+  const objs = [
+    { d: 30,   f: () => planta(17, 13, true) },
+    { d: 22.8, f: () => planta(1.3, 21.5) },
+    { d: 41.4, f: () => planta(19.8, 21.6) },
+    { d: 3.2,  f: () => planta(1.5, 1.7) },
+    { d: VACIO.pos[0] + VACIO.pos[1], f: puestoVacio },
+    ...AGENTES.map(a => ({ d: a.pos[0] + a.pos[1], f: () => puesto(a, infoPuesto(a.k)) }))
+  ].sort((p, q) => p.d - q.d);
+  for (const o of objs) s += o.f();
+  // Letreros al final, encima de todo
+  for (const a of [...AGENTES].sort((p, q) => (p.pos[0] + p.pos[1]) - (q.pos[0] + q.pos[1]))) s += letreroAgente(a, infoPuesto(a.k));
+  const [VX, VY] = P(VACIO.pos[0], VACIO.pos[1], 0);
+  s += letrero({ X:VX, Y:VY + 14, l1:"🪑 Próximamente", l2:"puesto para un 6.º agente", color:"#9ca3af", punteado:true });
+  s += `<rect class="tinte" x="-336" y="-170" width="642" height="528" fill="#ef4444"/></svg>`;
   $("oficina").innerHTML = s;
   $("oficina").querySelectorAll("[data-k]").forEach(el => {
-    el.addEventListener("click", () => abrir(el.dataset.k));
+    el.addEventListener("click", ev => { ev.stopPropagation(); abrir(el.dataset.k); });
     el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el.dataset.k); } });
   });
-  actualizarReloj();
+  const of = $("oficina"); if (!of.dataset.centrado && of.scrollWidth > of.clientWidth) { of.scrollLeft = (of.scrollWidth - of.clientWidth) * .55; of.dataset.centrado = "1"; }
+  tic();
+}
+function actualizarCielo() {
+  const v = document.getElementById("ventana"); if (!v) return;
+  const t = Date.now(), F = FASES[faseCielo(sol(t))];
+  v.innerHTML = cieloSVG(t);
+  const l = document.getElementById("luzVentana"); if (l) { l.setAttribute("fill", F.piso); l.setAttribute("opacity", F.pisoOp); }
+}
+
+/* ---------- Datos del briefing ---------- */
+function tituloDia(b) { return b?.titulo || b?.semaforo?.titulo || ""; }
+function resumenDia(b) { return b?.resumen || b?.semaforo?.motivo || ""; }
+function eventosRojos(b) {
+  return (b?.eventos_rojos || []).map(e => {
+    let t = Date.parse(e.inicio || "");
+    if (isNaN(t) && e.fecha && e.hora) t = chileAInstante(e.fecha, e.hora);
+    return { ...e, t };
+  }).filter(e => !isNaN(e.t)).sort((p, q) => p.t - q.t);
+}
+function noticiasAlarma(b) {
+  return (b?.alarma_noticias || []).map(n => {
+    let t = Date.parse(n.hora || "");
+    if (isNaN(t) && /^\d{1,2}:\d{2}$/.test(n.hora || "") && b?.fecha) t = chileAInstante(b.fecha, n.hora);
+    return { ...n, t };
+  });
+}
+function agrupar(evs) {
+  const g = []; for (const e of evs) { const u = g[g.length - 1]; if (u && u.t === e.t) u.ev.push(e); else g.push({ t:e.t, ev:[e] }); }
+  return g;
+}
+const nombresEv = g => g.ev.map(e => e.evento).join(", ");
+
+/* ---------- Luz de alarma ---------- */
+function estadoAlarma(ahora = Date.now()) {
+  const b = briefingUltimo, evs = eventosRojos(b), grupos = agrupar(evs);
+  const enCurso = grupos.filter(g => ahora >= g.t && ahora < g.t + 30 * 60000);
+  const proximos = grupos.filter(g => g.t > ahora && g.t - ahora <= 60 * 60000);
+  const noticias = noticiasAlarma(b).filter(n => !isNaN(n.t) && n.t <= ahora + 5 * 60000 && ahora - n.t < 3 * 3600000);
+  const siguiente = grupos.find(g => g.t > ahora);
+  const nivel = (enCurso.length || noticias.length) ? "roja" : proximos.length ? "ambar" : "apagada";
+  return { nivel, enCurso, proximos, noticias, siguiente, grupos, hayLista: Array.isArray(b?.alarma_noticias), hayEventos: Array.isArray(b?.eventos_rojos) };
+}
+const claveAlarma = st => [st.nivel, ...st.enCurso.map(g => g.t), ...st.proximos.map(g => g.t), ...st.noticias.map(n => n.t + n.titular), st.siguiente?.t, briefingUltimo?.id].join("|");
+function motivoAlarma(st) {
+  if (st.nivel === "roja") {
+    const r = [];
+    for (const g of st.enCurso) r.push(`Noticia roja de EE.UU. en curso: ${nombresEv(g)} (salió a las ${fmtHora.format(g.t)}; la alarma sigue hasta las ${fmtHora.format(g.t + 30 * 60000)}).`);
+    for (const n of st.noticias) r.push(`Noticia mundial de alto impacto confirmada por dos fuentes (${fmtHora.format(n.t)}, ${hace(n.t)}): ${n.titular}.`);
+    return r;
+  }
+  if (st.nivel === "ambar") return st.proximos.map(g => `Noticia roja de EE.UU. a las ${fmtHora.format(g.t)}: ${nombresEv(g)}. Faltan `);
+  return [];
+}
+function alarmaResumenHTML(st) {
+  const tit = { roja:"Roja: alto impacto ahora", ambar:"Ámbar: noticia roja en menos de 60 min", apagada:"Apagada: sin eventos importantes" }[st.nivel];
+  let p = "";
+  if (st.nivel === "roja") p = motivoAlarma(st).map(esc).join("<br>");
+  else if (st.nivel === "ambar") p = st.proximos.map(g => `${esc(nombresEv(g))} a las ${fmtHora.format(g.t)} · faltan <span class="cuenta" data-cuenta="${g.t}"></span>`).join("<br>");
+  else p = st.siguiente ? `Próxima noticia roja: ${esc(diaHora(st.siguiente.t))} · ${esc(nombresEv(st.siguiente))} (en <span class="cuenta" data-cuenta="${st.siguiente.t}" data-largo="1"></span>)` : (st.hayEventos ? "No quedan noticias rojas de EE.UU. esta semana." : "El briefing no trae la lista de noticias rojas.");
+  return `<div class="estado-alarma" data-abrir="alarma"><div class="foco ${st.nivel}" aria-hidden="true"></div><div><b>${tit}</b><p>${p}</p></div></div>`;
+}
+function alarmaDetalleHTML(st) {
+  const ahora = Date.now(), b = briefingUltimo;
+  let h = alarmaResumenHTML(st);
+  h += `<h3 class="sub3">Cómo funciona</h3><ul class="lista">
+    <li><b>Apagada:</b> no hay eventos importantes.</li>
+    <li><b>Ámbar:</b> hay una noticia roja de EE.UU. en menos de 60 minutos, con cuenta regresiva en vivo.</li>
+    <li><b>Roja parpadeando:</b> desde la hora de una noticia roja hasta 30 minutos después, o si el agente de noticias marcó una noticia mundial de alto impacto confirmada por dos fuentes en las últimas 3 horas.</li></ul>
+    <p class="meta">"Noticia roja" = dato económico de EE.UU. de alto impacto según Forex Factory (por ejemplo empleo, inflación o la Fed). La cuenta regresiva se calcula en tu navegador con la hora de Chile.</p>`;
+  h += `<h3 class="sub3">🔴 Noticias rojas de EE.UU. de la semana</h3>`;
+  if (!st.hayEventos) h += `<p class="vacio">El briefing no trae la lista de noticias rojas.</p>`;
+  else if (!st.grupos.length) h += `<p class="vacio">No hay noticias rojas de EE.UU. esta semana.</p>`;
+  else h += `<div class="scroll-x"><table><thead><tr><th>Hora Chile</th><th>Evento</th><th>Estado</th></tr></thead><tbody>${eventosRojos(b).map(e => {
+      const enc = ahora >= e.t && ahora < e.t + 30 * 60000, pas = ahora >= e.t + 30 * 60000;
+      const est = enc ? `<b style="color:var(--rojo)">En curso</b>` : pas ? "Pasó" : `en <span class="cuenta" data-cuenta="${e.t}" data-largo="1"></span>`;
+      const nota = [e.previo && `Previo ${e.previo}`, e.forecast && `Forecast ${e.forecast}`, e.real && `Real ${e.real}`].filter(Boolean).join(" · ");
+      return `<tr class="${enc ? "encurso" : pas ? "pasado" : ""}"><td class="h">${esc(diaHora(e.t))}</td><td>${esc(e.evento)}${nota ? `<span class="n">${esc(nota)}</span>` : ""}</td><td>${est}</td></tr>`; }).join("")}</tbody></table></div>`;
+  h += `<h3 class="sub3">🌍 Noticias mundiales de alto impacto (dos fuentes)</h3>`;
+  const ns = noticiasAlarma(b);
+  if (!st.hayLista) h += `<p class="vacio">Este briefing es anterior al formato nuevo y no trae esta lista.</p>`;
+  else if (!ns.length) h += `<p class="vacio">El agente de noticias no marcó noticias de alto impacto confirmadas.</p>`;
+  else h += ns.map(n => { const act = st.noticias.includes(n) || st.noticias.some(x => x.t === n.t && x.titular === n.titular);
+      return `<div class="noticia" style="${act ? "" : "border-left-color:var(--line)"}"><b>${esc(n.titular)}</b><small>🕒 ${isNaN(n.t) ? esc(n.hora || "hora no indicada") : `${esc(diaHora(n.t))} (${esc(hace(n.t))})`} · 📚 ${esc((n.fuentes || []).join(", ") || "sin fuentes")}${act ? " · <b>activa la alarma</b>" : ""}</small></div>`; }).join("");
+  h += `<p class="meta" style="margin-top:12px">Datos del briefing ${b ? esc(fechaLarga(b)) : "—"} (hora Chile).</p>`;
+  return h;
+}
+let ultimaClave = "";
+function actualizarAlarma() {
+  const st = estadoAlarma(), el = $("alarma"), txt = $("alarmaTxt"), svg = $("svgOficina");
+  if (el) {
+    el.setAttribute("class", "alarma " + st.nivel);
+    el.setAttribute("aria-label", `Luz de alarma: ${st.nivel}. Toca para ver el motivo`);
+    if (txt) txt.textContent = st.nivel === "ambar" ? cuenta(st.proximos[0].t - Date.now(), true) : st.nivel === "roja" ? "ALERTA" : "--:--";
+  }
+  if (svg) svg.classList.toggle("alarma-roja", st.nivel === "roja");
+  const clave = claveAlarma(st);
+  if (clave !== ultimaClave) {
+    ultimaClave = clave;
+    $("alarmaCard").innerHTML = alarmaResumenHTML(st);
+    const av = $("avisoAlarma");
+    av.className = "aviso" + (st.nivel === "apagada" ? "" : ` on alarma-${st.nivel}`);
+    av.innerHTML = st.nivel === "ambar" ? `<span>🟠 Noticia roja de EE.UU. en <b class="cuenta" data-cuenta="${st.proximos[0].t}"></b> · ${esc(nombresEv(st.proximos[0]))}</span><span>Ver ›</span>`
+                 : st.nivel === "roja" ? `<span>🔴 Alarma roja: ${esc(recorta(motivoAlarma(st)[0] || "", 90))}</span><span>Ver ›</span>` : "";
+    if (hojaK === "alarma") pintarHoja("alarma", true);
+  }
+}
+$("avisoAlarma").addEventListener("click", () => abrir("alarma"));
+$("avisoAlarma").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir("alarma"); } });
+$("alarmaCard").addEventListener("click", () => abrir("alarma"));
+
+/* ---------- Técnica en vivo (Binance, sin IA) ---------- */
+const nf0 = new Intl.NumberFormat("es-CL", { maximumFractionDigits:0 });
+const nf1 = new Intl.NumberFormat("es-CL", { minimumFractionDigits:1, maximumFractionDigits:1 });
+const nf2 = new Intl.NumberFormat("es-CL", { minimumFractionDigits:2, maximumFractionDigits:2 });
+const TFS = [["1m",150],["5m",150],["15m",120],["1h",60]];
+const MS_TF = { "1m":60000, "5m":300000, "15m":900000, "1h":3600000 };
+let tec = { ok:false, cargando:true, velas:{}, ind:{}, senales:[], vistos:new Set(), actualizado:0, precio:0, error:"" };
+
+function ema(v, n) {
+  const o = new Array(v.length).fill(NaN); if (v.length < n) return o;
+  let e = v.slice(0, n).reduce((a, b) => a + b, 0) / n; o[n - 1] = e;
+  const k = 2 / (n + 1); for (let i = n; i < v.length; i++) { e = v[i] * k + e * (1 - k); o[i] = e; }
+  return o;
+}
+function rsi(c, n = 14) {
+  const o = new Array(c.length).fill(NaN); if (c.length <= n) return o;
+  let g = 0, l = 0;
+  for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; }
+  g /= n; l /= n; o[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+  for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; o[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+  return o;
+}
+const prom = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+function tendencia(precio, e9, e21) {
+  if (isNaN(e9) || isNaN(e21)) return { k:"mixta", txt:"Sin datos" };
+  if (e9 > e21 && precio > e21) return { k:"alza", txt:"▲ Alcista" };
+  if (e9 < e21 && precio < e21) return { k:"baja", txt:"▼ Bajista" };
+  return { k:"mixta", txt:"↔ Mixta" };
+}
+async function bajar(tf, lim) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(`${BINANCE}?symbol=BTCUSDT&interval=${tf}&limit=${lim}`, { cache:"no-store", signal:ctl.signal });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    if (!Array.isArray(j) || j.length < 30) throw new Error("respuesta incompleta");
+    return j.map(k => ({ t:+k[0], o:+k[1], h:+k[2], l:+k[3], c:+k[4], v:+k[5], T:+k[6] }));
+  } finally { clearTimeout(to); }
+}
+function calcular(velas) {
+  const ind = {};
+  for (const [tf] of TFS) {
+    const a = velas[tf], c = a.map(k => k.c), e9 = ema(c, 9), e21 = ema(c, 21), r = rsi(c), n = a.length - 1;
+    const cerr = a.slice(0, -1), uc = cerr[cerr.length - 1];
+    const vprom = prom(cerr.slice(-21, -1).map(k => k.v));
+    ind[tf] = { e9, e21, r, ema9:e9[n], ema21:e21[n], rsi:r[n], tend:tendencia(a[n].c, e9[n], e21[n]), vprom, vult:uc.v, vratio: vprom ? uc.v / vprom : NaN };
+  }
+  const m1 = velas["1m"], h1 = velas["1h"];
+  const rango = arr => ({ hi: Math.max(...arr.map(k => k.h)), lo: Math.min(...arr.map(k => k.l)) });
+  ind.niveles = { m15: rango(m1.slice(-15)), h1: rango(m1.slice(-60)), h24: rango(h1.slice(-24)) };
+  return ind;
+}
+function escanear(velas) {
+  const add = (id, t, icono, dir, corto, texto) => { if (tec.vistos.has(id)) return; tec.vistos.add(id); tec.senales.push({ id, t, icono, dir, corto, texto }); };
+  // Cruces EMA 9/21 en 1m y 5m (velas cerradas)
+  for (const tf of ["1m", "5m"]) {
+    const a = velas[tf].slice(0, -1), c = a.map(k => k.c), e9 = ema(c, 9), e21 = ema(c, 21);
+    for (let i = Math.max(22, a.length - 60); i < a.length; i++) {
+      const p = e9[i - 1] - e21[i - 1], q = e9[i] - e21[i], t = a[i].t + MS_TF[tf];
+      if (p <= 0 && q > 0) add(`ema-${tf}-${a[i].t}`, t, "▲", "alza", `Cruce EMA 9/21 ${tf}`, `Cruce alcista de EMA 9 sobre EMA 21 en ${tf}`);
+      else if (p >= 0 && q < 0) add(`ema-${tf}-${a[i].t}`, t, "▼", "baja", `Cruce EMA 9/21 ${tf}`, `Cruce bajista de EMA 9 bajo EMA 21 en ${tf}`);
+    }
+  }
+  // RSI 5m bajo 30 o sobre 70 (cuando entra a la zona)
+  { const a = velas["5m"].slice(0, -1), r = rsi(a.map(k => k.c));
+    for (let i = Math.max(16, a.length - 60); i < a.length; i++) {
+      const t = a[i].t + MS_TF["5m"];
+      if (r[i] < 30 && !(r[i - 1] < 30)) add(`rsi-${a[i].t}-b`, t, "●", "neutral", `RSI 5m bajo 30`, `RSI de 5m bajo 30 (sobreventa: cayó fuerte en poco tiempo): ${nf1.format(r[i])}`);
+      if (r[i] > 70 && !(r[i - 1] > 70)) add(`rsi-${a[i].t}-a`, t, "●", "neutral", `RSI 5m sobre 70`, `RSI de 5m sobre 70 (sobrecompra: subió fuerte en poco tiempo): ${nf1.format(r[i])}`);
+    } }
+  // Ruptura del máximo o mínimo de los últimos 15 minutos (cierre de vela de 1m)
+  { const a = velas["1m"].slice(0, -1);
+    const rompe = i => { const prev = a.slice(i - 15, i); const hi = Math.max(...prev.map(k => k.h)), lo = Math.min(...prev.map(k => k.l)); return { up: a[i].c > hi, dn: a[i].c < lo, hi, lo }; };
+    for (let i = Math.max(17, a.length - 60); i < a.length; i++) {
+      const r = rompe(i), r0 = rompe(i - 1), t = a[i].t + MS_TF["1m"];
+      if (r.up && !r0.up) add(`rup-${a[i].t}-a`, t, "▲", "alza", "Rompe máx. 15 min", `Cierra sobre el máximo de los últimos 15 min (${nf0.format(r.hi)})`);
+      if (r.dn && !r0.dn) add(`rup-${a[i].t}-b`, t, "▼", "baja", "Rompe mín. 15 min", `Cierra bajo el mínimo de los últimos 15 min (${nf0.format(r.lo)})`);
+    } }
+  // Volumen sobre 2 veces el promedio (20 velas previas) en 1m, 5m y 15m
+  for (const tf of ["1m", "5m", "15m"]) {
+    const a = velas[tf].slice(0, -1);
+    for (let i = Math.max(21, a.length - 40); i < a.length; i++) {
+      const pv = prom(a.slice(i - 20, i).map(k => k.v)), x = a[i].v / pv;
+      if (pv > 0 && x > 2) { const al = a[i].c >= a[i].o;
+        add(`vol-${tf}-${a[i].t}`, a[i].t + MS_TF[tf], "◆", al ? "alza" : "baja", `Volumen ${nf1.format(x)}× ${tf}`, `Volumen ${nf1.format(x)} veces el promedio en ${tf} (vela ${al ? "alcista" : "bajista"})`); }
+    }
+  }
+  tec.senales.sort((p, q) => q.t - p.t || p.id.localeCompare(q.id));
+  tec.senales = tec.senales.slice(0, 60);
+}
+async function cargarTecnico() {
+  try {
+    const res = await Promise.all(TFS.map(([tf, lim]) => bajar(tf, lim)));
+    const velas = {}; TFS.forEach(([tf], i) => velas[tf] = res[i]);
+    const ult = velas["1m"][velas["1m"].length - 1];
+    if (Date.now() - ult.t > 5 * 60000) throw new Error("datos desactualizados");
+    tec.velas = velas; tec.ind = calcular(velas); escanear(velas);
+    tec.precio = ult.c; tec.actualizado = Date.now(); tec.ok = true; tec.error = "";
+  } catch (e) {
+    console.warn("Binance:", e);
+    tec.ok = false; tec.velas = {}; tec.ind = {}; tec.precio = 0; tec.error = String(e.message || e);
+  }
+  tec.cargando = false;
+  dibujarOficina();
+  if (hojaK === "tecnico") pintarHoja("tecnico", true);
+}
+function programarTecnico() {
+  // Cada 60 s, justo después del cierre de cada minuto (para usar la vela de 1m ya cerrada)
+  const espera = 60000 - (Date.now() % 60000) + 2500;
+  setTimeout(async () => { await cargarTecnico(); programarTecnico(); }, espera);
+}
+
+function grafico(cv, tf, n) {
+  const a = tec.velas[tf]; if (!a) return;
+  const ind = tec.ind[tf], i0 = a.length - n, v = a.slice(i0), e9 = ind.e9.slice(i0), e21 = ind.e21.slice(i0);
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 320, Hh = 170;
+  cv.width = W * dpr; cv.height = Hh * dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Hh);
+  const css = getComputedStyle(document.documentElement), tx3 = css.getPropertyValue("--tx3").trim(), ln = css.getPropertyValue("--line").trim();
+  const niv = tf === "1m" ? tec.ind.niveles.m15 : null;
+  const vals = [...v.map(k => k.h), ...v.map(k => k.l), ...e9.filter(x => !isNaN(x)), ...e21.filter(x => !isNaN(x))];
+  let hi = Math.max(...vals), lo = Math.min(...vals); const pad = (hi - lo) * .06 || 1; hi += pad; lo -= pad;
+  const pR = 52, pB = 18, pT = 6, pL = 4, cw = (W - pL - pR) / n;
+  const y = p => pT + (hi - p) / (hi - lo) * (Hh - pT - pB);
+  g.font = "10px system-ui"; g.fillStyle = tx3; g.strokeStyle = ln; g.lineWidth = 1;
+  const yUlt = y(v[v.length - 1].c);
+  for (let i = 0; i <= 3; i++) { const p = lo + (hi - lo) * i / 3, yy = Math.round(y(p)) + .5; g.beginPath(); g.moveTo(pL, yy); g.lineTo(W - pR, yy); g.stroke(); if (Math.abs(yy - yUlt) > 13) g.fillText(nf0.format(p), W - pR + 4, yy + 3); }
+  if (niv) { g.setLineDash([4, 3]); for (const [p, col] of [[niv.hi, "#16a34a"], [niv.lo, "#dc2626"]]) { g.strokeStyle = col; g.beginPath(); g.moveTo(pL, y(p)); g.lineTo(W - pR, y(p)); g.stroke(); } g.setLineDash([]); }
+  v.forEach((k, i) => {
+    const x = pL + i * cw + cw / 2, col = k.c >= k.o ? "#16a34a" : "#dc2626";
+    g.strokeStyle = col; g.beginPath(); g.moveTo(x, y(k.h)); g.lineTo(x, y(k.l)); g.stroke();
+    g.fillStyle = col; const y1 = y(Math.max(k.o, k.c)), y2 = y(Math.min(k.o, k.c)); g.fillRect(x - Math.max(1, cw * .35), y1, Math.max(2, cw * .7), Math.max(1, y2 - y1));
+  });
+  for (const [s, col] of [[e9, "#f59e0b"], [e21, "#6366f1"]]) { g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); let m = false; s.forEach((p, i) => { if (isNaN(p)) return; const x = pL + i * cw + cw / 2; m ? g.lineTo(x, y(p)) : g.moveTo(x, y(p)); m = true; }); g.stroke(); }
+  const last = v[v.length - 1], yl = y(last.c); g.fillStyle = last.c >= last.o ? "#16a34a" : "#dc2626"; g.fillRect(W - pR + 1, yl - 7, pR - 2, 14); g.fillStyle = "#fff"; g.font = "bold 10px system-ui"; g.fillText(nf0.format(last.c), W - pR + 4, yl + 3.5);
+  g.fillStyle = tx3; g.font = "10px system-ui";
+  for (const i of [0, Math.floor(n / 2), n - 1]) { const tt = fmtHora.format(v[i].t), x = pL + i * cw; g.fillText(tt, Math.min(Math.max(pL, x - 12), W - pR - 30), Hh - 5); }
+}
+function tecnicoHTML() {
+  const ag = briefing?.agentes?.tecnico || {};
+  let h = `<div class="nota-fija">⚠️ ${esc(NOTA_TEC)}</div>`;
+  if (!tec.ok) {
+    h += tec.cargando ? `<p class="vacio">Conectando con Binance…</p>` : `<div class="sinconexion">📡 Sin conexión con Binance<br><span style="font-weight:400;font-size:13px">No se muestran datos viejos. Se reintenta cada 60 segundos.</span><br><button type="button" id="reintentar">Reintentar ahora</button></div>`;
+  } else {
+    const I = tec.ind, nv = I.niveles;
+    h += `<div class="precio"><b>${nf2.format(tec.precio)}</b><span>USDT</span><span class="m">BTCUSDT · Binance · datos de las ${fmtHoraSeg.format(tec.actualizado)} (hora Chile) · se actualiza cada 60 s</span></div>`;
+    h += `<h3 class="sub3">Tendencia por temporalidad</h3><div class="scroll-x"><table><thead><tr><th>Temp.</th><th>Tendencia</th><th>EMA 9</th><th>EMA 21</th><th>RSI 14</th><th>Volumen</th></tr></thead><tbody>${TFS.map(([tf]) => { const d = I[tf];
+      return `<tr><td class="h">${tf}</td><td><span class="tend ${d.tend.k}">${d.tend.txt}</span></td><td class="num">${nf0.format(d.ema9)}</td><td class="num">${nf0.format(d.ema21)}</td><td class="num">${isNaN(d.rsi) ? "—" : nf1.format(d.rsi)}</td><td class="num">${tf === "1h" ? "—" : isNaN(d.vratio) ? "—" : nf1.format(d.vratio) + "×"}</td></tr>`; }).join("")}</tbody></table></div>
+      <p class="meta">Alcista: EMA 9 sobre EMA 21 y precio sobre EMA 21. Bajista: lo contrario. Mixta: no coinciden. "Volumen" compara la última vela cerrada con el promedio de las 20 anteriores.</p>`;
+    h += `<h3 class="sub3">Máximos y mínimos recientes</h3><table><thead><tr><th>Periodo</th><th>Máximo</th><th>Mínimo</th></tr></thead><tbody>
+      <tr><td>Últimos 15 min</td><td class="num">${nf0.format(nv.m15.hi)}</td><td class="num">${nf0.format(nv.m15.lo)}</td></tr>
+      <tr><td>Última hora</td><td class="num">${nf0.format(nv.h1.hi)}</td><td class="num">${nf0.format(nv.h1.lo)}</td></tr>
+      <tr><td>Últimas 24 h</td><td class="num">${nf0.format(nv.h24.hi)}</td><td class="num">${nf0.format(nv.h24.lo)}</td></tr></tbody></table>`;
+    h += `<h3 class="sub3">Gráfico de 1 minuto (última hora)</h3><canvas class="grafico" id="g1m"></canvas>
+      <div class="leyenda"><span><i style="background:#f59e0b"></i>EMA 9</span><span><i style="background:#6366f1"></i>EMA 21</span><span><i style="background:repeating-linear-gradient(90deg,#16a34a 0 4px,transparent 4px 7px)"></i>Máx. 15 min</span><span><i style="background:repeating-linear-gradient(90deg,#dc2626 0 4px,transparent 4px 7px)"></i>Mín. 15 min</span></div>
+      <h3 class="sub3">Gráfico de 5 minutos (últimas 5 horas)</h3><canvas class="grafico" id="g5m"></canvas>
+      <div class="leyenda"><span><i style="background:#f59e0b"></i>EMA 9</span><span><i style="background:#6366f1"></i>EMA 21</span></div>`;
+    h += `<h3 class="sub3">Últimas 20 señales</h3>${tec.senales.length ? `<ul class="senales">${tec.senales.slice(0, 20).map(s => `<li><span class="hh">${fmtHora.format(s.t)}</span><span class="ic ${s.dir}">${s.icono}</span><span>${esc(s.texto)}</span></li>`).join("")}</ul>` : `<p class="vacio">Sin señales en el periodo revisado.</p>`}
+      <p class="meta" style="margin-top:8px">La hora de cada señal es la hora de cierre de la vela (hora Chile).</p>
+      <details class="glosario"><summary>¿Qué significa cada cosa?</summary><ul class="lista" style="margin-top:8px">
+        <li><b>EMA 9 y 21:</b> promedios del precio que dan más peso a lo reciente. Si la rápida (9) cruza sobre la lenta (21), el impulso corto se vuelve alcista; si cruza bajo, bajista.</li>
+        <li><b>RSI 14:</b> mide la fuerza del movimiento de 0 a 100. Sobre 70 = sobrecompra (subió muy rápido); bajo 30 = sobreventa (cayó muy rápido).</li>
+        <li><b>Ruptura de 15 min:</b> una vela de 1 minuto cierra sobre el máximo o bajo el mínimo de los 15 minutos anteriores.</li>
+        <li><b>Volumen 2×:</b> en esa vela se transó más del doble de lo normal (promedio de las 20 velas anteriores).</li></ul></details>`;
+  }
+  h += `<p class="nota-fija" style="margin-top:14px">⚠️ ${esc(NOTA_TEC)}</p>`;
+  if (ag.detalle || ag.resumen) h += `<hr class="sep"><h3 class="sub3">📝 Análisis del último briefing (${esc(ag.hora || briefing?.hora || "")})</h3>${ag.resumen ? `<div class="resumen"><b>Resumen:</b> ${esc(ag.resumen)}</div>` : ""}<div class="md">${md(ag.detalle)}</div>`;
+  return h;
 }
 
 /* ---------- Secciones ---------- */
@@ -391,7 +957,7 @@ function proximoHorario(b) {
   const hs = b?.horarios || []; if (!hs.length) return null;
   const ahora = Date.now();
   const fut = hs.filter(h => h.inicio && Date.parse(h.inicio) >= ahora).sort((a, c) => Date.parse(a.inicio) - Date.parse(c.inicio));
-  return fut[0] || hs.find(h => !h.inicio) || hs[hs.length - 1];
+  return fut[0] || hs.find(h => !h.inicio) || null;
 }
 function lista(arr, vacio = "Nada que informar.") {
   return arr?.length ? `<ul class="lista">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="vacio">${vacio}</p>`;
@@ -402,15 +968,14 @@ function tablaHorarios(b) {
   return `<table><thead><tr><th>Hora Chile</th><th>Evento</th></tr></thead><tbody>${hs.map(h =>
     `<tr class="${h === prox ? "proximo" : ""}"><td class="h">${esc(h.hora)}${h === prox ? " ⏰" : ""}</td><td>${esc(h.evento)}${h.nota ? `<span class="n">${esc(h.nota)}</span>` : ""}</td></tr>`).join("")}</tbody></table>`;
 }
-function semaforoHTML(b) {
-  const c = b?.semaforo?.color || "";
-  return `<div class="semaforo-card"><div class="luz ${esc(c)}" aria-hidden="true"></div><div><b>${esc(b?.semaforo?.titulo || NOMBRE_SEM[c] || "Sin dato")}</b><p>${esc(b?.semaforo?.motivo || "")}</p></div></div>`;
+function titularHTML(b) {
+  return `<div class="titular"><b>${esc(tituloDia(b) || "Sin titular")}</b><p>${esc(resumenDia(b))}</p></div>`;
 }
 function dibujarSecciones() {
   const b = briefing;
-  $("semaforo").innerHTML = b ? semaforoHTML(b) : `<p class="vacio">Sin datos todavía.</p>`;
+  $("titular").innerHTML = b ? titularHTML(b) : `<p class="vacio">Sin datos todavía.</p>`;
   $("horarios").innerHTML = b ? tablaHorarios(b) : "";
-  $("contradicciones").innerHTML = lista(b?.contradicciones, "Los agentes coinciden.");
+  $("contradicciones").innerHTML = lista(b?.contradicciones, "Las agentes coinciden.");
   $("noVerificados").innerHTML = lista(b?.no_verificados, "Todo quedó verificado.");
   $("escenarios").innerHTML = (b?.escenarios || []).map(e => `<div class="esc">
     <h3>${esc(e.activo)}</h3>${e.precio_referencia ? `<p class="ref">Referencia: ${esc(e.precio_referencia)}</p>` : ""}
@@ -418,28 +983,37 @@ function dibujarSecciones() {
     ${(e.confirmaciones || []).length ? `<div class="conf">${e.confirmaciones.map(c => `<div><b>${esc(c.escenario)}</b>${esc(c.senales)}</div>`).join("")}</div>` : ""}
   </div>`).join("") || `<p class="vacio">Sin escenarios.</p>`;
   const lst = indice?.briefings || [];
+  const colorHist = it => it.alertas > 0 ? "#ef4444" : ({ verde:"#10b981", amarillo:"#f59e0b", rojo:"#ef4444" }[it.semaforo] || "#3b82f6");
   $("historial").innerHTML = lst.length ? lst.map(it => `<li><button type="button" data-id="${esc(it.id)}">
-      <span class="pt" style="background:${COLOR_SEM[it.semaforo] || "#7a84a0"}"></span>
-      <span><span class="f">${esc(it.fecha)} ${esc(it.hora)}</span><br><span class="t">${esc(it.titulo || "")}</span></span>
+      <span class="pt" style="background:${colorHist(it)}"></span>
+      <span><span class="f">${esc(it.fecha)} ${esc(it.hora)}</span><br><span class="t">${esc(it.titulo || "")}${it.alertas > 0 ? ` · 🚨 ${it.alertas} alerta${it.alertas > 1 ? "s" : ""}` : ""}</span></span>
       ${it.id === briefing?.id ? `<span class="actual">viendo</span>` : ""}</button></li>`).join("") : `<li class="vacio">Aún no hay briefings.</li>`;
   $("historial").querySelectorAll("button").forEach(bt => bt.addEventListener("click", () => cargarBriefing(bt.dataset.id, true)));
   $("sub").textContent = b ? `Briefing del ${fechaLarga(b)}` : "Sin briefings todavía";
-  const ultimo = indice?.briefings?.[0]?.id;
-  verViejo = !!(b && ultimo && b.id !== ultimo);
-  $("avisoViejo").classList.toggle("on", verViejo);
-  if (verViejo) $("avisoViejoTxt").textContent = `Estás viendo un briefing anterior (${fechaLarga(b)}).`;
-  const trabajando = !verViejo && Object.values(estado?.puestos || {}).some(p => normEstado(p.estado) === "trabajando");
+  const viejo = verViejo();
+  $("avisoViejo").classList.toggle("on", viejo);
+  if (viejo) $("avisoViejoTxt").textContent = `Estás viendo un briefing anterior (${fechaLarga(b)}). La luz de alarma y la Técnica siguen en vivo.`;
+  const trabajando = !viejo && Object.values(estado?.puestos || {}).some(p => normEstado(p.estado) === "trabajando");
   $("avisoVivo").classList.toggle("on", trabajando);
 }
 
 /* ---------- Hoja inferior ---------- */
 let ultimoFoco = null;
-function abrir(k) {
-  ultimoFoco = document.activeElement;
-  const cuerpo = $("hojaCuerpo");
+function pintarHoja(k, mantenerScroll) {
+  const cuerpo = $("hojaCuerpo"), sc = cuerpo.scrollTop;
   if (k === "pizarra") {
-    $("hojaTitulo").textContent = "🚦 Semáforo del día";
-    cuerpo.innerHTML = briefing ? semaforoHTML(briefing) + `<h3 style="margin:18px 0 8px;font-size:15px">⏰ Horarios a vigilar</h3>` + tablaHorarios(briefing) : `<p class="vacio">Sin datos.</p>`;
+    $("hojaTitulo").textContent = "📋 Pizarra del día";
+    const st = estadoAlarma();
+    cuerpo.innerHTML = briefing ? titularHTML(briefing) + `<h3 class="sub3">⏰ Horarios a vigilar</h3><div class="scroll-x">${tablaHorarios(briefing)}</div>
+      <h3 class="sub3">🔴 Próxima noticia roja de EE.UU.</h3><p>${st.siguiente ? `${esc(diaHora(st.siguiente.t))} · ${esc(nombresEv(st.siguiente))} (en <span class="cuenta" data-cuenta="${st.siguiente.t}" data-largo="1"></span>)` : "No quedan noticias rojas esta semana."}</p>` : `<p class="vacio">Sin datos.</p>`;
+  } else if (k === "alarma") {
+    $("hojaTitulo").textContent = "🚨 Luz de alarma";
+    cuerpo.innerHTML = alarmaDetalleHTML(estadoAlarma());
+  } else if (k === "tecnico") {
+    $("hojaTitulo").innerHTML = `📈 Técnica <span class="chip"><i style="background:${tec.ok ? "#10b981" : tec.cargando ? "#9ca3af" : "#ef4444"}"></i>${tec.ok ? "En vivo · Binance" : tec.cargando ? "Conectando…" : "Sin conexión"}</span>`;
+    cuerpo.innerHTML = tecnicoHTML();
+    const rb = $("reintentar"); if (rb) rb.addEventListener("click", () => { tec.cargando = true; pintarHoja("tecnico", true); cargarTecnico(); });
+    if (tec.ok) { const g1 = $("g1m"), g5 = $("g5m"); if (g1) grafico(g1, "1m", 60); if (g5) grafico(g5, "5m", 60); }
   } else {
     const a = AGENTES.find(x => x.k === k), ag = briefing?.agentes?.[k] || {}, info = infoPuesto(k), est = normEstado(info.estado);
     $("hojaTitulo").innerHTML = `${a.emoji} ${esc(a.nombre)} <span class="chip"><i style="background:${COLOR_ESTADO[est]}"></i>${esc(TXT_ESTADO[est])}</span>`;
@@ -448,56 +1022,77 @@ function abrir(k) {
       ${ag.resumen ? `<div class="resumen"><b>Resumen:</b> ${esc(ag.resumen)}</div>` : ""}
       <div class="meta">🕒 ${ag.hora ? `Trabajo de las ${esc(ag.hora)} (hora Chile) · ` : ""}${esc(hace(info.actualizado))}
         ${(ag.fuentes || []).length ? `<br>📚 Fuentes:<ul>${ag.fuentes.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}</div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+      <hr class="sep">
       <div class="md">${ag.detalle ? md(ag.detalle) : `<p class="vacio">Sin detalle para este briefing.</p>`}</div>`;
   }
-  cuerpo.scrollTop = 0;
+  cuerpo.scrollTop = mantenerScroll ? sc : 0;
+  tic();
+}
+function abrir(k) {
+  if (!["pizarra", "alarma"].includes(k) && !AGENTES.some(a => a.k === k)) return;
+  ultimoFoco = k; hojaK = k;
+  pintarHoja(k, false);
   $("hoja").classList.add("on"); $("hoja").setAttribute("aria-hidden", "false"); $("velo").classList.add("on");
   document.body.style.overflow = "hidden";
   $("cerrar").focus();
 }
 function cerrar() {
+  if (!hojaK) return;
+  hojaK = null;
   $("hoja").classList.remove("on"); $("hoja").setAttribute("aria-hidden", "true"); $("velo").classList.remove("on");
   document.body.style.overflow = "";
-  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  const el = ultimoFoco && document.querySelector(`#oficina [data-k="${ultimoFoco}"]`); if (el && el.focus) el.focus({ preventScroll:true });
 }
 $("cerrar").addEventListener("click", cerrar);
 $("velo").addEventListener("click", cerrar);
 document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
-// Deslizar hacia abajo para cerrar
 (() => { let y0 = null; const h = $("hoja");
   h.addEventListener("touchstart", e => { y0 = $("hojaCuerpo").scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive:true });
   h.addEventListener("touchend", e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 90) cerrar(); y0 = null; });
 })();
-$("volver").addEventListener("click", () => cargarBriefing(indice?.briefings?.[0]?.id, true));
+$("volver").addEventListener("click", () => { briefing = briefingUltimo; render(); window.scrollTo({ top:0, behavior:"smooth" }); });
+let anchoPrevio = window.innerWidth;
+window.addEventListener("resize", () => { if (hojaK === "tecnico" && Math.abs(window.innerWidth - anchoPrevio) > 40) { anchoPrevio = window.innerWidth; pintarHoja("tecnico", true); } });
 
 /* ---------- Carga ---------- */
 async function cargarBriefing(id, scroll) {
-  if (!id) { briefing = null; render(); return; }
-  try { briefing = await leer(`datos/${id}.json`); idActual = id; }
-  catch (e) { console.error(e); }
+  if (!id) return;
+  if (id === briefingUltimo?.id) briefing = briefingUltimo;
+  else { try { briefing = await leer(`datos/${id}.json`); } catch (e) { console.error(e); } }
   render();
   if (scroll) window.scrollTo({ top:0, behavior:"smooth" });
 }
-function render() { dibujarSecciones(); dibujarOficina(); }
+function render() { dibujarSecciones(); dibujarOficina(); if (hojaK && hojaK !== "tecnico") pintarHoja(hojaK, true); }
 
 async function refrescar() {
   try { estado = await leer("datos/estado.json"); } catch (e) { estado = null; }
   try { indice = await leer("datos/indice.json"); } catch (e) { indice = indice || { briefings:[] }; }
   const ultimo = estado?.briefing || indice?.briefings?.[0]?.id;
-  if (!briefing || (!verViejo && ultimo && ultimo !== idActual)) await cargarBriefing(ultimo);
-  else render();
+  const eraViejo = verViejo();
+  if (ultimo && ultimo !== briefingUltimo?.id) { try { briefingUltimo = await leer(`datos/${ultimo}.json`); } catch (e) { console.error(e); } }
+  if (!briefing || !eraViejo) briefing = briefingUltimo;
+  ultimaClave = "";
+  render();
 }
 
-function actualizarReloj() {
-  const t = fmtHora.format(new Date());
-  $("reloj").firstChild.nodeValue = t;
+/* ---------- Reloj y cuentas regresivas (cada segundo) ---------- */
+function tic() {
+  const ahora = Date.now(), t = fmtHora.format(ahora);
+  $("relojHora").textContent = t;
   const m = document.getElementById("relojMuro"); if (m) m.textContent = t;
+  const F = FASES[faseCielo(sol(ahora))];
+  $("relojCielo").textContent = `${F.icono} CHILE`;
+  document.querySelectorAll("[data-cuenta]").forEach(el => { el.textContent = cuenta(+el.dataset.cuenta - ahora, false); });
+  actualizarAlarma();
 }
 
-refrescar().then(() => { const h = decodeURIComponent(location.hash.slice(1)); if (h && (h === "pizarra" || AGENTES.some(a => a.k === h))) abrir(h); });
+refrescar().then(() => {
+  const h = decodeURIComponent(location.hash.slice(1)); if (h) abrir(h);
+});
+cargarTecnico().then(programarTecnico);
 setInterval(refrescar, 60000);
-setInterval(() => { actualizarReloj(); if (!$("hoja").classList.contains("on")) dibujarOficina(); }, 30000);
+setInterval(tic, 1000);
+setInterval(actualizarCielo, 60000);
 })();
 </script>
 </body>
