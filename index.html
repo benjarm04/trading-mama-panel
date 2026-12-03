@@ -682,8 +682,8 @@ function actualizarCielo() {
 }
 
 /* ---------- Datos del briefing ---------- */
-function tituloDia(b) { return b?.titulo || b?.semaforo?.titulo || ""; }
-function resumenDia(b) { return b?.resumen || b?.semaforo?.motivo || ""; }
+function tituloDia(b) { return b?.titulo || ""; }
+function resumenDia(b) { return b?.resumen || ""; }
 function eventosRojos(b) {
   return (b?.eventos_rojos || []).map(e => {
     let t = Date.parse(e.inicio || "");
@@ -983,7 +983,7 @@ function dibujarSecciones() {
     ${(e.confirmaciones || []).length ? `<div class="conf">${e.confirmaciones.map(c => `<div><b>${esc(c.escenario)}</b>${esc(c.senales)}</div>`).join("")}</div>` : ""}
   </div>`).join("") || `<p class="vacio">Sin escenarios.</p>`;
   const lst = indice?.briefings || [];
-  const colorHist = it => it.alertas > 0 ? "#ef4444" : ({ verde:"#10b981", amarillo:"#f59e0b", rojo:"#ef4444" }[it.semaforo] || "#3b82f6");
+  const colorHist = it => it.alertas > 0 ? "#ef4444" : "#3b82f6";
   $("historial").innerHTML = lst.length ? lst.map(it => `<li><button type="button" data-id="${esc(it.id)}">
       <span class="pt" style="background:${colorHist(it)}"></span>
       <span><span class="f">${esc(it.fecha)} ${esc(it.hora)}</span><br><span class="t">${esc(it.titulo || "")}${it.alertas > 0 ? ` · 🚨 ${it.alertas} alerta${it.alertas > 1 ? "s" : ""}` : ""}</span></span>
